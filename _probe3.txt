@@ -1,0 +1,58 @@
+﻿=== image2.png (GNIOT logo) sampled colors ===
+  image2.png @(250,60) => #F4CC1F
+  image2.png @(255,90) => #FFFFFF
+  image2.png @(180,100) => #FFFFFF
+  image2.png @(60,60) => #93A2C1
+  image2.png @(500,60) => #FFD5A8
+  image2.png @(560,90) => #FFFFFF
+  image2.png @(640,60) => #FFFFFD
+  image2.png @(700,60) => #FFFFFF
+  image2.png @(800,100) => #FFFFFF
+  image2.png @(140,60) => #2D3B60
+
+=== slide1.xml structure (title slide) ===
+  len=8042
+  color #000000
+  color #000000
+  color #000000
+  color #000000
+  geom rect
+  geom rect
+
+=== slideMaster1 background ===
+  scheme bg1
+  scheme tx1
+  scheme tx1
+  scheme tx1
+  scheme tx1
+  scheme tx1
+  scheme tx1
+  scheme tx1
+  scheme tx1
+  scheme tx1
+  scheme tx1
+  scheme tx1
+  scheme tx1
+  scheme tx1
+  scheme tx1
+  scheme tx1
+  scheme tx1
+  scheme tx1
+  scheme tx1
+  scheme tx1
+  scheme tx1
+  scheme tx1
+  scheme tx1
+
+=== layout names ===
+  slideLayout1.xml  name='Title Slide'
+  slideLayout10.xml  name='Title and Vertical Text'
+  slideLayout11.xml  name='Vertical Title and Text'
+  slideLayout2.xml  name='Title and Content'
+  slideLayout3.xml  name='Section Header'
+  slideLayout4.xml  name='Two Content'
+  slideLayout5.xml  name='Comparison'
+  slideLayout6.xml  name='Title Only'
+  slideLayout7.xml  name='Blank'
+  slideLayout8.xml  name='Content with Caption'
+  slideLayout9.xml  name='Picture with Caption'

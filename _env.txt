@@ -1,0 +1,7 @@
+﻿
+
+C:\Users\rajga\AppData\Local\Microsoft\WindowsApps\python.exe
+True
+False
+False
+False

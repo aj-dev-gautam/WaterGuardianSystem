@@ -1,0 +1,1 @@
+[1022/232947.708:ERROR:chrome\app\chrome_main.cc:204] Multiple targets are not supported in headless mode.

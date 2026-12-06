@@ -1,0 +1,16 @@
+﻿
+   Id StartTime           Path                                                 
+   -- ---------           ----                                                 
+  552 23-10-2026 00:30:29 C:\Program Files\Google\Chrome\Application\chrome.exe
+ 2576 23-10-2026 00:30:33 C:\Program Files\Google\Chrome\Application\chrome.exe
+ 5088 22-10-2026 22:20:26 C:\Program Files\Google\Chrome\Application\chrome.exe
+ 8688 22-10-2026 22:25:52 C:\Program Files\Google\Chrome\Application\chrome.exe
+ 9544 22-10-2026 22:20:21 C:\Program Files\Google\Chrome\Application\chrome.exe
+13204 22-10-2026 22:20:26 C:\Program Files\Google\Chrome\Application\chrome.exe
+14896 22-10-2026 22:20:21 C:\Program Files\Google\Chrome\Application\chrome.exe
+17388 22-10-2026 22:20:21 C:\Program Files\Google\Chrome\Application\chrome.exe
+18524 22-10-2026 22:20:21 C:\Program Files\Google\Chrome\Application\chrome.exe
+20648 22-10-2026 22:20:21 C:\Program Files\Google\Chrome\Application\chrome.exe
+34408 23-10-2026 00:30:33 C:\Program Files\Google\Chrome\Application\chrome.exe
+
+

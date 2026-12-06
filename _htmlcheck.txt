@@ -1,0 +1,10 @@
+﻿=== HTML NESTING / STRUCTURE CHECK ===
+
+-- index.html --
+  OK - tags properly nested
+
+  brand @ 678, brand </section> @ 5299, panel @ 5332
+  OK - form panel is a SIBLING of the brand panel
+
+-- dashboard.html --
+  OK - tags properly nested

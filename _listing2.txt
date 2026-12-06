@@ -1,0 +1,12 @@
+﻿_pptx
+.clinerules.txt
+clinerules_copy.txt
+SMART WATER GUARDIAN.pptx
+_extract.ps1
+_listing.txt
+_listing2.txt
+_pptx_text.txt
+_probe.ps1
+_probe.txt
+_rules_dump.txt
+_writetest.txt

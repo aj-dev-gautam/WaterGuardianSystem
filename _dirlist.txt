@@ -1,0 +1,187 @@
+﻿
+FullName                                                                         
+--------                                                                         
+C:\swg_diag\diag.html                                                            
+C:\swg_diag\diag_out.err.txt                                                     
+C:\swg_diag\diag_out.txt                                                         
+C:\swg_diag\assets\js\app.js                                                     
+C:\swg_diag\assets\js\auth.js                                                    
+C:\swg_diag\assets\js\engine.js                                                  
+C:\swg_diag\assets\js\icons.js                                                   
+C:\swg_diag\assets\js\segmented.js                                               
+C:\swg_diag\assets\js\storage.js                                                 
+C:\swg_diag\p1\CrashpadMetrics-active.pma                                        
+C:\swg_diag\p1\Last Version                                                      
+C:\swg_diag\p1\Local State                                                       
+C:\swg_diag\p1\Variations                                                        
+C:\swg_diag\p1\VariationsSafeSeedV2                                              
+C:\swg_diag\p1\VariationsSeedV2                                                  
+C:\swg_diag\p1\Crashpad\metadata                                                 
+C:\swg_diag\p1\Crashpad\settings.dat                                             
+C:\swg_diag\p1\Default\Account Web Data                                          
+C:\swg_diag\p1\Default\Account Web Data-journal                                  
+C:\swg_diag\p1\Default\Affiliation Database                                      
+C:\swg_diag\p1\Default\Affiliation Database-journal                              
+C:\swg_diag\p1\Default\BookmarkMergedSurfaceOrdering                             
+C:\swg_diag\p1\Default\declarative_performance_observer.db                       
+C:\swg_diag\p1\Default\declarative_performance_observer.db-journal               
+C:\swg_diag\p1\Default\Favicons                                                  
+C:\swg_diag\p1\Default\Favicons-journal                                          
+C:\swg_diag\p1\Default\History                                                   
+C:\swg_diag\p1\Default\History-journal                                           
+C:\swg_diag\p1\Default\LOCK                                                      
+C:\swg_diag\p1\Default\LOG                                                       
+C:\swg_diag\p1\Default\Login Data                                                
+C:\swg_diag\p1\Default\Login Data For Account                                    
+C:\swg_diag\p1\Default\Login Data For Account-journal                            
+C:\swg_diag\p1\Default\Login Data-journal                                        
+C:\swg_diag\p1\Default\Preferences                                               
+C:\swg_diag\p1\Default\README                                                    
+C:\swg_diag\p1\Default\Secure Preferences                                        
+C:\swg_diag\p1\Default\ServerCertificate                                         
+C:\swg_diag\p1\Default\ServerCertificate-journal                                 
+C:\swg_diag\p1\Default\Top Sites                                                 
+C:\swg_diag\p1\Default\Top Sites-journal                                         
+C:\swg_diag\p1\Default\Web Data                                                  
+C:\swg_diag\p1\Default\Web Data-journal                                          
+C:\swg_diag\p1\Default\Cache\Cache_Data\data_0                                   
+C:\swg_diag\p1\Default\Cache\Cache_Data\data_1                                   
+C:\swg_diag\p1\Default\Cache\Cache_Data\data_2                                   
+C:\swg_diag\p1\Default\Cache\Cache_Data\data_3                                   
+C:\swg_diag\p1\Default\Cache\Cache_Data\index                                    
+C:\swg_diag\p1\Default\Cache\No_Vary_Search\journal.baj                          
+C:\swg_diag\p1\Default\Cache\No_Vary_Search\snapshot.baf                         
+C:\swg_diag\p1\Default\chrome_cart_db\LOCK                                       
+C:\swg_diag\p1\Default\chrome_cart_db\LOG                                        
+C:\swg_diag\p1\Default\ClientCertificates\LOCK                                   
+C:\swg_diag\p1\Default\ClientCertificates\LOG                                    
+C:\swg_diag\p1\Default\Code Cache\js\ba678a2fbd8c358c_0                          
+C:\swg_diag\p1\Default\Code Cache\js\index                                       
+C:\swg_diag\p1\Default\Code Cache\js\index-dir\the-real-index                    
+C:\swg_diag\p1\Default\Code Cache\wasm\index                                     
+C:\swg_diag\p1\Default\Code Cache\wasm\index-dir\the-real-index                  
+C:\swg_diag\p1\Default\commerce_subscription_db\LOCK                             
+C:\swg_diag\p1\Default\commerce_subscription_db\LOG                              
+C:\swg_diag\p1\Default\DawnGraphiteCache\data_0                                  
+C:\swg_diag\p1\Default\DawnGraphiteCache\data_1                                  
+C:\swg_diag\p1\Default\DawnGraphiteCache\data_2                                  
+C:\swg_diag\p1\Default\DawnGraphiteCache\data_3                                  
+C:\swg_diag\p1\Default\DawnGraphiteCache\index                                   
+C:\swg_diag\p1\Default\DawnWebGPUCache\data_0                                    
+C:\swg_diag\p1\Default\DawnWebGPUCache\data_1                                    
+C:\swg_diag\p1\Default\DawnWebGPUCache\data_2                                    
+C:\swg_diag\p1\Default\DawnWebGPUCache\data_3                                    
+C:\swg_diag\p1\Default\DawnWebGPUCache\index                                     
+C:\swg_diag\p1\Default\discounts_db\LOCK                                         
+C:\swg_diag\p1\Default\discounts_db\LOG                                          
+C:\swg_diag\p1\Default\discount_infos_db\LOCK                                    
+C:\swg_diag\p1\Default\discount_infos_db\LOG                                     
+C:\swg_diag\p1\Default\Extension Rules\000003.log                                
+C:\swg_diag\p1\Default\Extension Rules\CURRENT                                   
+C:\swg_diag\p1\Default\Extension Rules\LOCK                                      
+C:\swg_diag\p1\Default\Extension Rules\LOG                                       
+C:\swg_diag\p1\Default\Extension Rules\MANIFEST-000001                           
+C:\swg_diag\p1\Default\Extension Scripts\000003.log                              
+C:\swg_diag\p1\Default\Extension Scripts\CURRENT                                 
+C:\swg_diag\p1\Default\Extension Scripts\LOCK                                    
+C:\swg_diag\p1\Default\Extension Scripts\LOG                                     
+C:\swg_diag\p1\Default\Extension Scripts\MANIFEST-000001                         
+C:\swg_diag\p1\Default\Extension State\000003.log                                
+C:\swg_diag\p1\Default\Extension State\CURRENT                                   
+C:\swg_diag\p1\Default\Extension State\LOCK                                      
+C:\swg_diag\p1\Default\Extension State\LOG                                       
+C:\swg_diag\p1\Default\Extension State\MANIFEST-000001                           
+C:\swg_diag\p1\Default\GPUCache\data_0                                           
+C:\swg_diag\p1\Default\GPUCache\data_1                                           
+C:\swg_diag\p1\Default\GPUCache\data_2                                           
+C:\swg_diag\p1\Default\GPUCache\data_3                                           
+C:\swg_diag\p1\Default\GPUCache\index                                            
+C:\swg_diag\p1\Default\Local Storage\leveldb\000003.log                          
+C:\swg_diag\p1\Default\Local Storage\leveldb\CURRENT                             
+C:\swg_diag\p1\Default\Local Storage\leveldb\LOCK                                
+C:\swg_diag\p1\Default\Local Storage\leveldb\LOG                                 
+C:\swg_diag\p1\Default\Local Storage\leveldb\MANIFEST-000001                     
+C:\swg_diag\p1\Default\Network\Cookies                                           
+C:\swg_diag\p1\Default\Network\Cookies-journal                                   
+C:\swg_diag\p1\Default\Network\Device Bound Sessions                             
+C:\swg_diag\p1\Default\Network\Device Bound Sessions-journal                     
+C:\swg_diag\p1\Default\Network\Network Persistent State                          
+C:\swg_diag\p1\Default\Network\NetworkDataMigrated                               
+C:\swg_diag\p1\Default\Network\Reporting and NEL                                 
+C:\swg_diag\p1\Default\Network\Reporting and NEL-journal                         
+C:\swg_diag\p1\Default\Network\TransportSecurity                                 
+C:\swg_diag\p1\Default\Network\Trust Tokens                                      
+C:\swg_diag\p1\Default\Network\Trust Tokens-journal                              
+C:\swg_diag\p1\Default\parcel_tracking_db\LOCK                                   
+C:\swg_diag\p1\Default\parcel_tracking_db\LOG                                    
+C:\swg_diag\p1\Default\PersistentOriginTrials\LOCK                               
+C:\swg_diag\p1\Default\PersistentOriginTrials\LOG                                
+C:\swg_diag\p1\Default\Safe Browsing Network\NetworkDataMigrated                 
+C:\swg_diag\p1\Default\Segmentation Platform\SegmentInfoDB\LOCK                  
+C:\swg_diag\p1\Default\Segmentation Platform\SegmentInfoDB\LOG                   
+C:\swg_diag\p1\Default\Segmentation Platform\SignalDB\LOCK                       
+C:\swg_diag\p1\Default\Segmentation Platform\SignalDB\LOG                        
+C:\swg_diag\p1\Default\Segmentation Platform\SignalStorageConfigDB\LOCK          
+C:\swg_diag\p1\Default\Segmentation Platform\SignalStorageConfigDB\LOG           
+C:\swg_diag\p1\Default\Service Worker\Database\000003.log                        
+C:\swg_diag\p1\Default\Service Worker\Database\CURRENT                           
+C:\swg_diag\p1\Default\Service Worker\Database\LOCK                              
+C:\swg_diag\p1\Default\Service Worker\Database\LOG                               
+C:\swg_diag\p1\Default\Service Worker\Database\MANIFEST-000001                   
+C:\swg_diag\p1\Default\Service Worker\ScriptCache\2cc80dabc69f58b6_0             
+C:\swg_diag\p1\Default\Service Worker\ScriptCache\4cb013792b196a35_0             
+C:\swg_diag\p1\Default\Service Worker\ScriptCache\4cb013792b196a35_1             
+C:\swg_diag\p1\Default\Service Worker\ScriptCache\index                          
+C:\swg_diag\p1\Default\Service Worker\ScriptCache\index-dir\the-real-index       
+C:\swg_diag\p1\Default\Session Storage\000003.log                                
+C:\swg_diag\p1\Default\Session Storage\CURRENT                                   
+C:\swg_diag\p1\Default\Session Storage\LOCK                                      
+C:\swg_diag\p1\Default\Session Storage\LOG                                       
+C:\swg_diag\p1\Default\Session Storage\MANIFEST-000001                           
+C:\swg_diag\p1\Default\Sessions\Session_13437170874647263                        
+C:\swg_diag\p1\Default\Sessions\Tabs_13437170874656759                           
+C:\swg_diag\p1\Default\Sessions_Encrypted\Session_13437170874648141              
+C:\swg_diag\p1\Default\Sessions_Encrypted\Tabs_13437170874657773                 
+C:\swg_diag\p1\Default\Shared Dictionary\db                                      
+C:\swg_diag\p1\Default\Shared Dictionary\db-journal                              
+C:\swg_diag\p1\Default\Shared Dictionary\cache\index                             
+C:\swg_diag\p1\Default\Shared Dictionary\cache\index-dir\the-real-index          
+C:\swg_diag\p1\Default\shared_proto_db\000003.log                                
+C:\swg_diag\p1\Default\shared_proto_db\CURRENT                                   
+C:\swg_diag\p1\Default\shared_proto_db\LOCK                                      
+C:\swg_diag\p1\Default\shared_proto_db\LOG                                       
+C:\swg_diag\p1\Default\shared_proto_db\MANIFEST-000001                           
+C:\swg_diag\p1\Default\shared_proto_db\metadata\000003.log                       
+C:\swg_diag\p1\Default\shared_proto_db\metadata\CURRENT                          
+C:\swg_diag\p1\Default\shared_proto_db\metadata\LOCK                             
+C:\swg_diag\p1\Default\shared_proto_db\metadata\LOG                              
+C:\swg_diag\p1\Default\shared_proto_db\metadata\MANIFEST-000001                  
+C:\swg_diag\p1\Default\Site Characteristics Database\000003.log                  
+C:\swg_diag\p1\Default\Site Characteristics Database\CURRENT                     
+C:\swg_diag\p1\Default\Site Characteristics Database\LOCK                        
+C:\swg_diag\p1\Default\Site Characteristics Database\LOG                         
+C:\swg_diag\p1\Default\Site Characteristics Database\MANIFEST-000001             
+C:\swg_diag\p1\Default\Sync Data\LevelDB\000003.log                              
+C:\swg_diag\p1\Default\Sync Data\LevelDB\CURRENT                                 
+C:\swg_diag\p1\Default\Sync Data\LevelDB\LOCK                                    
+C:\swg_diag\p1\Default\Sync Data\LevelDB\LOG                                     
+C:\swg_diag\p1\Default\Sync Data\LevelDB\MANIFEST-000001                         
+C:\swg_diag\p1\Default\WebStorage\QuotaManager                                   
+C:\swg_diag\p1\Default\WebStorage\QuotaManager-journal                           
+C:\swg_diag\p1\extensions_crx_cache\metadata.json                                
+C:\swg_diag\p1\GPUPersistentCache\DawnGraphiteCache\LSLKY6OQOC3C6NSMBEC62Q7Y6B...
+C:\swg_diag\p1\GPUPersistentCache\DawnGraphiteCache\LSLKY6OQOC3C6NSMBEC62Q7Y6B...
+C:\swg_diag\p1\GPUPersistentCache\DawnGraphiteCache\LSLKY6OQOC3C6NSMBEC62Q7Y6B...
+C:\swg_diag\p1\GrShaderCache\data_0                                              
+C:\swg_diag\p1\GrShaderCache\data_1                                              
+C:\swg_diag\p1\GrShaderCache\data_2                                              
+C:\swg_diag\p1\GrShaderCache\data_3                                              
+C:\swg_diag\p1\GrShaderCache\index                                               
+C:\swg_diag\p1\segmentation_platform\ukm_db                                      
+C:\swg_diag\p1\ShaderCache\data_0                                                
+C:\swg_diag\p1\ShaderCache\data_1                                                
+C:\swg_diag\p1\ShaderCache\data_2                                                
+C:\swg_diag\p1\ShaderCache\data_3                                                
+C:\swg_diag\p1\ShaderCache\index                                                 
+
+

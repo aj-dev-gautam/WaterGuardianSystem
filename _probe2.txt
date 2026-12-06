@@ -1,0 +1,48 @@
+﻿=== RUNTIME HUNT ===
+python         -> C:\Users\rajga\AppData\Local\Microsoft\WindowsApps\python.exe
+python3        -> C:\Users\rajga\AppData\Local\Microsoft\WindowsApps\python3.exe
+
+=== COMMON INSTALL LOCATIONS ===
+C:\Program Files\nodejs\node.exe                             False
+C:\Program Files (x86)\nodejs\node.exe                       False
+C:\Users\rajga\AppData\Local\Programs\nodejs\node.exe        False
+C:\Users\rajga\AppData\Roaming\nvm                           False
+C:\Program Files\Git\cmd\git.exe                             False
+C:\Users\rajga\AppData\Local\Programs\Python                 False
+C:\Python313\python.exe                                      False
+C:\Python312\python.exe                                      False
+C:\Python311\python.exe                                      False
+C:\Python310\python.exe                                      False
+C:\Users\rajga\AppData\Local\Microsoft\WindowsApps\python.exe True
+
+=== VS CODE EXTENSIONS (react/vite hints) ===
+  ms-vscode.cpptools-1.34.4-win32-x64
+  saoudrizwan.claude-dev-4.1.25
+
+=== PPTX THEME ===
+  dk1        #000000
+  lt1        #FFFFFF
+  dk2        #44546A
+  lt2        #E7E6E6
+  accent1    #4472C4
+  accent2    #ED7D31
+  accent3    #A5A5A5
+  accent4    #FFC000
+  accent5    #5B9BD5
+  accent6    #70AD47
+  hlink      #0563C1
+  folHlink   #954F72
+  FONTS: æ¸¸ã‚´ã‚·ãƒƒã‚¯, Angsana New, Microsoft Yi Baiti, Times New Roman, Phagspa, Calibri, DokChampa, Vrinda, MV Boli, Segoe UI, Raavi, Gautami, Iskoola Pota, Cordia New, æ¸¸ã‚´ã‚·ãƒƒã‚¯ Light, Shruti, Microsoft JhengHei, Nirmala UI, Kartika, Calibri Light, Leelawadee UI, Arial, æ–°ç´°æ˜Žé«”, Microsoft Tai Le, Nyala, Estrangelo Edessa, ç­‰çº¿, Microsoft New Tai Lue, ç­‰çº¿ Light, Euphemia, MoolBoran, Latha, DaunPenh, Sylfaen, Mongolian Baiti, Myanmar Text, Ebrima, Tunga, Javanese Text, Plantagenet Cherokee, Kalinga, Microsoft Himalaya, Microsoft Uighur, Mangal, ë§‘ì€ ê³ ë”•, 
+
+=== PPTX MEDIA ===
+  image1.jpeg  92505 bytes
+  image2.png  94202 bytes
+
+=== SLIDE MASTER BACKGROUNDS / COLORS (srgbClr on slides) ===
+  #000000  x36
+  #002060  x17
+  #F3F6FA  x4
+  #404040  x2
+
+=== SLIDE SIZE ===
+  <p:sldSz cx="12192000" cy="6858000"/>

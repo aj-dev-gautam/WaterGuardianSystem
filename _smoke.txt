@@ -1,0 +1,18 @@
+﻿A exit code: 0
+A dom length: 81
+A dom head: <!DOCTYPE html>
+<html><head></head><body><h1 id="x">HELLO</h1>
+</body></html>
+
+A stderr: <empty>
+B exit code: 0
+B dom length: 81
+B dom head: <!DOCTYPE html>
+<html><head></head><body><h1 id="x">HELLO</h1>
+</body></html>
+
+B stderr: <empty>
+C exit code: 0
+C screenshot exists: True
+C screenshot bytes: 5989
+C stderr: 5989 bytes written to file C:\swg_smoke\shot.png

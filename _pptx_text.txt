@@ -1,0 +1,130 @@
+﻿
+========== slide1.xml ==========
+--- [shape 1] Title 1
+    Smart Water Guardian
+--- [shape 2] Subtitle 2
+    University-Level Intelligent Water Management & Wastage-Prevention Platform
+    Group Number: 9
+    Presented by:SAI NARAYAN SINGH 
+    AMAN RAJ GAUTAM 
+    KIANA SONI 
+    SAUMYA KUMARI 
+    PRIYANSHU KUMAR 
+    DIVYANSH DWIVEDI
+    Under the Supervision of:
+    [MR PRIYESH TIWARI]
+    Innovation & Design Thinking Lab (AID 151)
+    Department of Applied Sciences
+    (GNIOT, Greater Noida, India)
+
+========== slide2.xml ==========
+--- [shape 1] Title 1
+    Outline
+--- [shape 2] acadbud-outline
+    1. Introduction
+    2. Existing Approaches / Related Work
+    3. Problems in Existing Approaches
+    4. Proposed Methodology / Model
+    5. Results and Discussion
+    6. Conclusion and Future Work
+    7. References
+
+========== slide3.xml ==========
+--- [shape 1] Title 1
+    Introduction
+--- [shape 2] acadbud-introduction
+    â€¢ University water use is distributed across academic blocks, hostels, canteens, labs, gardens and washrooms.
+    â€¢ A tank-level alert alone cannot explain where water is being lost or why consumption is abnormal.
+    â€¢ Smart Water Guardian connects monitoring, analytics, wastage detection, reuse and reporting in one platform.
+    â€¢ Objective: turn scattered water-use signals into actionable conservation decisions and measurable savings.
+
+========== slide4.xml ==========
+--- [shape 1] Title 1
+    Existing Approaches/ Related Work
+--- [shape 2] acadbud-related-work
+    â€¢ Tank-level monitoring can indicate low or high storage, but it does not identify the zone causing abnormal use.
+    â€¢ Consumption readings become more useful when compared with expected baselines and zone-level context.
+    â€¢ Manual issue reporting can identify leaks or broken taps, but needs a trackable report â†’ repair â†’ resolve workflow.
+    â€¢ Water monitoring becomes more actionable when detection is linked with recommendations, reuse calculations and savings estimates.
+
+========== slide5.xml ==========
+--- [shape 1] Title 1
+    Problems in Existing Approaches
+--- [shape 2] acadbud-problem-gaps
+    â€¢ Water-use signals can be scattered across tanks, zones, maintenance reports and operational records.
+    â€¢ High consumption does not automatically explain whether the cause is leakage, overflow, irrigation or abnormal demand.
+    â€¢ A simple alert does not show the likely cause, priority or corrective action.
+    â€¢ Prevention and reuse opportunities need to be connected with water-saved and cost-saved estimates.
+
+========== slide6.xml ==========
+--- [shape 1] Title 1
+    Proposed Methodology / Model
+--- [shape 2] acadbud-flow-1
+    CAMPUS MAPPING
+    Water zones & touchpoints
+    Academic â€¢ Hostel â€¢ Canteen â€¢ Labs
+--- [shape 4] acadbud-flow-2
+    MONITORING & BASELINES
+    Flow, level & consumption
+    Expected vs actual usage
+--- [shape 6] acadbud-flow-3
+    INTELLIGENCE
+    Anomaly & risk detection
+    Leak â€¢ overflow â€¢ irrigation
+--- [shape 8] acadbud-flow-4
+    ACTION & REUSE
+    Recommendations & reporting
+    Repair â€¢ reuse â€¢ savings
+--- [shape 9] acadbud-technology-stack
+    Implementation model
+    Software prototype: simulation engine + dashboard + detection logic + reuse calculations | Future IoT-ready architecture
+
+========== slide7.xml ==========
+--- [shape 1] Title 1
+    Results and Discussion
+--- [shape 2] acadbud-results-label
+    Prototype / system outputs
+--- [shape 3] acadbud-results-body
+    â€¢ Zone monitoring â€” campus areas can be represented as measurable water-use zones.
+    â€¢ Detection logic â€” simulated readings are compared with configured baselines to flag abnormal consumption.
+    â€¢ Illustrative scenario â€” Hostel A: 8,000 L/day baseline vs 12,500 L/day today (+56% deviation).
+    â€¢ Reuse module â€” 500 L/day RO reject water example with 400 L/day routed for irrigation, representing 400 L/day fresh-water saving.
+    â€¢ Dashboard example â€” campus score 76/100 and 25,000 L/month water saved are illustrative project values, not measured campus results.
+--- [shape 4] acadbud-results-caveat
+    Simulation / prototype outputs only; no real-campus performance measurements were provided.
+
+========== slide8.xml ==========
+--- [shape 1] Title 1
+    Conclusion and Future Work
+--- [shape 2] acadbud-conclusion
+    â€¢ Smart Water Guardian models the university as a connected water network rather than a single tank-monitoring point.
+    â€¢ The platform links monitoring, wastage detection, recommendations, reuse, student reporting and savings estimation.
+    â€¢ Future work: replace simulated readings with reliable IoT flow, level and moisture sensors and calibrate thresholds to campus conditions.
+    â€¢ Future work: integrate rainfall/weather data, AI-based anomaly prediction, automated pump/valve control and a digital twin of the university water network.
+
+========== slide9.xml ==========
+--- [shape 1] Title 1
+    References
+--- [shape 2] acadbud-reference-1
+    [1] Smart Water Guardian, â€œUniversity-Level Water Management and Wastage-Prevention System,â€ supplied project blueprint.
+--- [shape 3] acadbud-reference-2
+    [2] Smart Water Guardian, â€œProfessional Project Presentation,â€ supplied project presentation and simulation scope.
+--- [shape 4] acadbud-reference-3
+    [3] Project scope: software prototype, simulation-based detection, dashboard, reuse calculations and future IoT-ready architecture.
+--- [shape 5] acadbud-reference-4
+    [4] Project scope: water zones include academic blocks, hostels, canteen, laboratories, gardens/sports areas and washrooms.
+--- [shape 6] acadbud-reference-5
+    [5] Illustrative scenario: Hostel A baseline 8,000 L/day; simulated reading 12,500 L/day; deviation +56%.
+--- [shape 7] acadbud-reference-6
+    [6] Illustrative scenario: RO reject 500 L/day; 400 L/day reused for irrigation; fresh-water saving 400 L/day.
+
+################ NOTES ################
+--- notesSlide1.xml
+--- notesSlide2.xml
+--- notesSlide3.xml
+--- notesSlide4.xml
+--- notesSlide5.xml
+--- notesSlide6.xml
+--- notesSlide7.xml
+--- notesSlide8.xml
+--- notesSlide9.xml

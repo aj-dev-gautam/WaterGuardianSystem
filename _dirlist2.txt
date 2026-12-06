@@ -1,0 +1,10 @@
+﻿
+
+    Directory: F:\Water Guardian System
+
+
+Mode                 LastWriteTime         Length Name                           
+----                 -------------         ------ ----                           
+-a----        23-10-2026     00:57             67 _bytes.txt                     
+
+

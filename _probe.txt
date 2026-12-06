@@ -1,0 +1,26 @@
+﻿=== DIRECTORY (re-list) ===
+d-----                1  _pptx
+-a----                0  .clinerules.txt
+-a----                0  clinerules_copy.txt
+-a----           244226  SMART WATER GUARDIAN.pptx
+-a----             2880  _extract.ps1
+-a----              337  _listing.txt
+-a----             1718  _probe.ps1
+-a----                0  _rules_dump.txt
+-a----               32  _writetest.txt
+
+=== .clinerules.txt raw bytes ===
+Length: 0
+Hex: 
+
+=== .clinerules (directory form?) ===
+no .clinerules directory
+
+=== Toolchain ===
+node       MISSING
+npm        MISSING
+python     FOUND  Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app settings > App execution aliases.  (C:\Users\rajga\AppData\Local\Microsoft\WindowsApps\python.exe)
+py         MISSING
+git        MISSING
+code       FOUND  1.143.0  (F:\Microsoft VS Code\bin\code.cmd)
+dotnet     MISSING

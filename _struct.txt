@@ -1,0 +1,116 @@
+﻿10: function esc(str) {
+15: function fmt(n) { return Number(n).toLocaleString('en-IN'); }
+20: function loadSession() {
+24: function clearSession() {
+28: function initials(name) {
+37: function toast(title, body, kind) {
+38: var stack = $('.toast-stack');
+47: var iconName = kind === 'error' ? 'alertCircle' : kind === 'success' ? 'checkCircle' : 'info';
+48: var el = document.createElement('div');
+68: function statCard(cfg) {
+69: var trendHtml = '';
+71: var dir = cfg.trend.dir || 'flat';
+72: var icon = dir === 'up' ? 'arrowUp' : dir === 'down' ? 'arrowDown' : 'chevronRight';
+89: function deviationCell(zone) {
+90: var dev = zone.deviation;
+91: var pct = Math.min(Math.abs(dev), 100);
+92: var cls = zone.status === 'critical' ? ' deviation__fill--danger'
+94: var sign = dev > 0 ? '+' : '';
+106: function statusBadge(status) {
+120: var Views = {};
+123: Views.dashboard = function () {
+124: var s = Engine.summary();
+125: var anomalies = Engine.anomalies();
+126: var series = Engine.weeklySeries();
+127: var reuse = Engine.reuse();
+129: var stats = [
+159: var rows = s.zones.map(function (z) {
+172: var feed = anomalies.slice(0, 4).map(function (a) {
+173: var meta = Engine.ANOMALY_TYPES[a.type] || Engine.ANOMALY_TYPES.anomaly;
+174: var tone = a.severity === 'critical' ? 'danger' : 'warning';
+189: var max = Math.max.apply(null, series.map(function (d) { return d.value; }));
+190: var chart = series.map(function (d) {
+191: var h = Math.round((d.value / max) * 100);
+192: var over = d.value > d.baseline;
+200: var pct = s.conservationScore;
+201: var circ = 2 * Math.PI * 52;
+304: Views.zones = function () {
+305: var s = Engine.summary();
+306: var rows = s.zones.map(function (z) {
+319: var cards = s.zones.map(function (z) {
+320: var tone = z.status === 'critical' ? 'var(--danger-500)'
+371: Views.anomalies = function () {
+372: var list = Engine.anomalies();
+374: var items = list.map(function (a) {
+375: var meta = Engine.ANOMALY_TYPES[a.type] || Engine.ANOMALY_TYPES.anomaly;
+376: var tone = a.severity === 'critical' ? 'danger' : 'warning';
+414: Views.report = function () {
+415: var zoneOptions = Engine.zones().map(function (z) {
+419: var issueTypes = ['Leak / pipe burst', 'Running tap or flush', 'Overflow / tank issue',
+507: Views.reuse = function () {
+508: var reuse = Engine.reuse();
+509: var s = Engine.summary();
+599: Views.analytics = function () {
+600: var s = Engine.summary();
+601: var series = Engine.weeklySeries();
+602: var max = Math.max.apply(null, series.map(function (d) { return d.value; }));
+604: var chart = series.map(function (d) {
+605: var h = Math.round((d.value / max) * 100);
+606: var over = d.value > d.baseline;
+614: var ranked = s.zones.slice().sort(function (a, b) { return b.deviation - a.deviation; });
+615: var rankItems = ranked.map(function (z, i) {
+616: var tone = z.status === 'critical' ? 'danger' : z.status === 'warning' ? 'warning' : 'success';
+705: var breakdown = Engine.scoreBreakdown().map(function (r) {
+709: Views.settings = function () {
+710: var session = loadSession() || {};
+790: var TITLES = {
+800: var App = {
+805: var self = this;
+808: var session = loadSession();
+819: var hash = (window.location.hash || '').replace('#', '');
+824: var name = session.name || 'Campus User';
+825: var role = session.role || 'Facility Administrator';
+827: var set = function (sel, text) { var el = $(sel); if (el) el.textContent = text; };
+836: var self = this;
+845: var hash = (window.location.hash || '').replace('#', '');
+854: var root = $('#view-root');
+857: var self = this;
+885: var self = this;
+886: var form = $('#report-form');
+892: var location = $('#report-location');
+893: var field = location.closest('.field');
+894: var errorSpan = field ? field.querySelector('.field__error span') : null;
+906: var severity = $('input[name="severity"]:checked', form);
+925: var list = $('#report-list');
+926: var count = $('#report-count');
+933: var trigger = $('#user-trigger');
+934: var panel = $('#user-panel');
+937: var close = function () {
+944: var open = panel.classList.toggle('is-open');
+956: var logout = $('[data-logout]', panel);
+965: var settings = $('[data-settings]', panel);
+970: var profile = $('[data-profile]', panel);
+977: var self = this;
+979: var bell = $('[data-notifications]');
+982: var s = Engine.summary();
+988: var search = $('#global-search');
+992: var q = search.value.trim().toLowerCase();
+995: var match = Engine.zones().filter(function (z) {
+1010: var self = this;
+1013: var input = $('#view-root').querySelectorAll('input[type="range"]')[i];
+1020: var saveProfile = $('[data-save-profile]', $('#view-root'));
+1023: var session = loadSession() || {};
+1034: var saveThresholds = $('[data-save-thresholds]', $('#view-root'));
+1047: var zones = Engine.zones();
+1048: var rows = [['Zone', 'Category', 'Baseline (L/day)', 'Current (L/day)', 'Deviation (%)', 'Tank (%)', 'Status']];
+1054: var csv = rows.map(function (r) {
+1058: var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+1059: var url = URL.createObjectURL(blob);
+1060: var a = document.createElement('a');
+1092: var tone = r.severity === 'High' ? 'danger' : r.severity === 'Medium' ? 'warning' : 'neutral';
+1110: var title = $('#page-title');
+1122: var count = $('#alert-count');
+1124: var s = Engine.summary();
+1133: var main = $('#main-content');
+1202: var offset = circ - (pct / 100) * circ;
+1204: var breakdown = Engine.scoreBreakdown().map(function (r) {

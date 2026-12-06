@@ -1,0 +1,260 @@
+﻿561:                 '<div class="reuse__stage-value">' + reuse.reused + ' L</div>' +
+562:                 '<div class="reuse__stage-sub">to gardens &amp; sports</div>' +
+563:               '</div>' +
+564:               '<div class="reuse__stage reuse__stage--saved">' +
+565:                 '<div class="reuse__stage-label">Fresh saved</div>' +
+566:                 '<div class="reuse__stage-value">' + reuse.freshWaterSaved + ' L</div>' +
+567:                 '<div class="reuse__stage-sub">per day</div>' +
+568:               '</div>' +
+569:             '</div>' +
+570:             '<div class="alert alert--success">' + SVG.icon('checkCircle') +
+571:               '<span>Routing RO reject water to irrigation removes <strong>' + reuse.freshWaterSaved +
+572:               ' L/day</strong> of demand from the fresh-water supply â€” the single largest reuse opportunity in the current prototype.</span>' +
+573:             '</div>' +
+574:           '</div>' +
+575:         '</div>' +
+576:       '</section>' +
+577: 
+578:       '<section class="card">' +
+579:         '<div class="card__header">' +
+580:           '<div><h3 class="card__title">Savings model</h3><p class="card__subtitle">How the estimate is derived</p></div>' +
+581:         '</div>' +
+582:         '<div class="card__body">' +
+583:           '<ul class="feed">' +
+584:             '<li class="feeditem">' +
+585:               '<span class="feeditem__icon feeditem__icon--aqua">' + SVG.icon('droplet') + '</span>' +
+586:               '<div class="feeditem__body"><div class="feeditem__title">Daily reuse</div>' +
+587:               '<div class="feeditem__meta">' + reuse.reused + ' L/day recovered &times; 30 days</div></div>' +
+588:               '<div class="feeditem__side"><span class="zonetable__num">' + fmt(reuse.reused * 30) + ' L</span></div>' +
+589:             '</li>' +
+590:             '<li class="feeditem">' +
+591:               '<span class="feeditem__icon feeditem__icon--success">' + SVG.icon('shieldCheck') + '</span>' +
+592:               '<div class="feeditem__body"><div class="feeditem__title">Leak prevention</div>' +
+593:               '<div class="feeditem__meta">Hostel A excess over baseline avoided</div></div>' +
+594:               '<div class="feeditem__side"><span class="zonetable__num">' + fmt(4500 * 30) + ' L</span></div>' +
+595:             '</li>' +
+596:             '<li class="feeditem">' +
+597: 
+598:   /* ---------------- Analytics ---------------- */
+599:   Views.analytics = function () {
+600:     var s = Engine.summary();
+601:     var series = Engine.weeklySeries();
+602:     var max = Math.max.apply(null, series.map(function (d) { return d.value; }));
+603: 
+604:     var chart = series.map(function (d) {
+605:       var h = Math.round((d.value / max) * 100);
+606:       var over = d.value > d.baseline;
+607:       return '<div class="chart__col">' +
+608:         '<div class="chart__bar' + (over ? '' : ' chart__bar--alt') + '" style="height:' + h + '%" title="' + fmt(d.value) + ' L/day"></div>' +
+609:         '<span class="chart__bar-label">' + esc(d.label) + '</span>' +
+610:       '</div>';
+611:     }).join('');
+612: 
+613:     /* Ranked zones by deviation */
+614:     var ranked = s.zones.slice().sort(function (a, b) { return b.deviation - a.deviation; });
+615:     var rankItems = ranked.map(function (z, i) {
+616:       var tone = z.status === 'critical' ? 'danger' : z.status === 'warning' ? 'warning' : 'success';
+617:       return '<li class="feeditem">' +
+618:         '<span class="feeditem__icon feeditem__icon--' + tone + '">' + SVG.icon(z.icon) + '</span>' +
+619:         '<div class="feeditem__body">' +
+620:           '<div class="feeditem__title">' + (i + 1) + '. ' + esc(z.name) + '</div>' +
+621:           '<div class="feeditem__meta">' + esc(z.category) + ' &middot; baseline ' + fmt(z.baseline) + ' L/day</div>' +
+622:         '</div>' +
+623:         '<div class="feeditem__side">' +
+624:           '<span class="badge badge--' + tone + '">' + (z.deviation > 0 ? '+' : '') + z.deviation + '%</span>' +
+625:           '<span class="feeditem__meta">' + fmt(z.current) + ' L/day</span>' +
+626:         '</div>' +
+627:       '</li>';
+628:     }).join('');
+629: 
+630: 
+631:     return '' +
+632:     '<div class="pagehead">' +
+633:       '<div>' +
+634:         '<h2 class="pagehead__title">Analytics</h2>' +
+635:         '<p class="pagehead__sub">Consumption trends, deviation ranking and efficiency breakdown</p>' +
+636:       '</div>' +
+637:       '<div class="pagehead__actions">' +
+638:         '<button class="btn btn--secondary btn--sm" type="button" data-export>' + SVG.icon('download') + 'Export report</button>' +
+639:       '</div>' +
+640:     '</div>' +
+641: 
+642:     '<div class="statgrid">' +
+643:       statCard({
+644:         label: 'Average daily use', icon: 'activity',
+645:         value: fmt(Math.round(s.currentTotal / s.zoneCount)), unit: 'L',
+646:         accent: 'var(--aqua-600)', iconBg: 'var(--aqua-100)',
+647:         foot: 'per zone per day'
+648:       }) +
+649:       statCard({
+650:         label: 'Campus deviation', icon: 'pieChart',
+651:         value: (s.deviationPct > 0 ? '+' : '') + s.deviationPct, unit: '%',
+652:         accent: 'var(--warning-500)', iconBg: 'var(--warning-50)',
+653:         trend: { dir: 'up', text: 'vs baseline' }, foot: 'current vs expected'
+654:       }) +
+655:       statCard({
+656:         label: 'Zones within baseline', icon: 'checkCircle',
+657:         value: s.normalCount, unit: 'of ' + s.zoneCount,
+658:         accent: 'var(--success-500)', iconBg: 'var(--success-50)',
+659:         foot: 'no action required'
+660:       }) +
+661:       statCard({
+662:         label: 'Sensors reporting', icon: 'layers',
+663:         value: s.sensorCount,
+664:         accent: 'var(--navy-700)', iconBg: 'var(--navy-50)',
+665:         foot: 'simulated IoT points'
+666:       }) +
+667:     '</div>' +
+668: 
+669:     '<div class="panelgrid panelgrid--wide">' +
+670:       '<section class="card">' +
+671:         '<div class="card__header">' +
+672:           '<div><h3 class="card__title">Seven-day consumption</h3><p class="card__subtitle">Litres per day, campus-wide</p></div>' +
+673:         '</div>' +
+674:         '<div class="card__body">' +
+675:           '<div class="chart">' + chart + '</div>' +
+676:           '<div class="chart__legend">' +
+677:             '<span class="chart__legend-item"><span class="chart__legend-swatch" style="background:var(--aqua-500)"></span>Above baseline</span>' +
+678:             '<span class="chart__legend-item"><span class="chart__legend-swatch" style="background:var(--navy-600)"></span>Within baseline</span>' +
+679:           '</div>' +
+680:         '</div>' +
+681:       '</section>' +
+682: 
+683:       '<section class="card">' +
+684:         '<div class="card__header">' +
+685:           '<div><h3 class="card__title">Efficiency breakdown</h3><p class="card__subtitle">Inputs to the campus score</p></div>' +
+686:         '</div>' +
+687:         '<div class="card__body">' +
+688:           '<div class="score__breakdown">' + breakdown + '</div>' +
+689:           '<div class="alert alert--info" style="margin-top:var(--space-5)">' + SVG.icon('info') +
+690:             '<span>The score is a composite prototype metric for demonstration only.</span></div>' +
+691:         '</div>' +
+692:       '</section>' +
+693:     '</div>' +
+694: 
+695:     '<section class="card">' +
+696:       '<div class="card__header">' +
+697:         '<div><h3 class="card__title">Deviation ranking</h3><p class="card__subtitle">Zones ordered by how far they sit above baseline</p></div>' +
+698:       '</div>' +
+699:       '<div class="card__body" style="padding:0">' +
+700:         '<ul class="feed">' + rankItems + '</ul>' +
+701:       '</div>' +
+702:     '</section>';
+703:   };
+704: 
+705:     var breakdown = Engine.scoreBreakdown().map(function (r) {
+706:       return '<div class="score__row">' +
+707: 
+708:   /* ---------------- Settings ---------------- */
+709:   Views.settings = function () {
+710:     var session = loadSession() || {};
+711: 
+712:     return '' +
+713:     '<div class="pagehead">' +
+714:       '<div>' +
+715:         '<h2 class="pagehead__title">Settings</h2>' +
+716:         '<p class="pagehead__sub">Account details, detection thresholds and simulation preferences</p>' +
+717:       '</div>' +
+718:     '</div>' +
+719: 
+720:     '<div class="panelgrid panelgrid--wide">' +
+721:       '<section class="card">' +
+722:         '<div class="card__header">' +
+723:           '<div><h3 class="card__title">Profile</h3><p class="card__subtitle">Your platform identity</p></div>' +
+724:         '</div>' +
+725:         '<div class="card__body">' +
+726:           '<div class="field">' +
+727:             '<label class="field__label" for="set-name">Full name</label>' +
+728:             '<div class="field__control">' +
+729:               '<span class="field__icon" aria-hidden="true">' + SVG.icon('user') + '</span>' +
+730:               '<input class="input input--with-icon" type="text" id="set-name" value="' + esc(session.name || '') + '" />' +
+731:             '</div>' +
+732:           '</div>' +
+733:           '<div class="field">' +
+734:             '<label class="field__label" for="set-email">Email address</label>' +
+735:             '<div class="field__control">' +
+736:               '<span class="field__icon" aria-hidden="true">' + SVG.icon('mail') + '</span>' +
+737:               '<input class="input input--with-icon" type="email" id="set-email" value="' + esc(session.email || '') + '" />' +
+738:             '</div>' +
+739:           '</div>' +
+740:           '<div class="field">' +
+741:             '<label class="field__label" for="set-role">Role</label>' +
+742:             '<div class="field__control">' +
+743:               '<select class="input" id="set-role">' +
+744:                 '<option' + (session.role === 'Student / Reporter' ? ' selected' : '') + '>Student / Reporter</option>' +
+745:                 '<option' + (session.role !== 'Student / Reporter' ? ' selected' : '') + '>Facility Administrator</option>' +
+746:               '</select>' +
+747:             '</div>' +
+748:           '</div>' +
+749:           '<button class="btn btn--primary" type="button" data-save-profile>' + SVG.icon('check') + 'Save changes</button>' +
+750:         '</div>' +
+751:       '</section>' +
+752: 
+753:       '<section class="card">' +
+754:         '<div class="card__header">' +
+755:           '<div><h3 class="card__title">Detection thresholds</h3><p class="card__subtitle">Rules used by the anomaly engine</p></div>' +
+756:         '</div>' +
+757:         '<div class="card__body">' +
+758:           '<div class="field">' +
+759:             '<label class="field__label" for="set-warning">Warning threshold' +
+760:               '<span class="field__hint">' + Engine.THRESHOLDS.warning + '%</span></label>' +
+761:             '<div class="field__control">' +
+762:               '<input class="input" type="range" id="set-warning" min="5" max="40" value="' + Engine.THRESHOLDS.warning + '" />' +
+763:             '</div>' +
+764:           '</div>' +
+765:           '<div class="field">' +
+766:             '<label class="field__label" for="set-critical">Critical threshold' +
+767:               '<span class="field__hint">' + Engine.THRESHOLDS.critical + '%</span></label>' +
+768:             '<div class="field__control">' +
+769:               '<input class="input" type="range" id="set-critical" min="20" max="70" value="' + Engine.THRESHOLDS.critical + '" />' +
+770:             '</div>' +
+771:           '</div>' +
+772:           '<div class="field">' +
+773:             '<label class="field__label" for="set-overflow">Overflow level threshold' +
+774:               '<span class="field__hint">' + Engine.THRESHOLDS.overflow + '%</span></label>' +
+775:             '<div class="field__control">' +
+776:               '<input class="input" type="range" id="set-overflow" min="70" max="100" value="' + Engine.THRESHOLDS.overflow + '" />' +
+777:             '</div>' +
+778:           '</div>' +
+779:           '<button class="btn btn--primary" type="button" data-save-thresholds>' + SVG.icon('check') + 'Apply thresholds</button>' +
+780:         '</div>' +
+781:       '</section>' +
+782:     '</div>';
+783:   };
+784: 
+785:         '<div class="score__row-head">' +
+786: 
+787:   /* ---------------------------------------------------------------------
+788:      Router + bootstrap
+789:      --------------------------------------------------------------------- */
+790:   var TITLES = {
+791:     dashboard: 'Dashboard',
+792:     zones: 'Water Zones',
+793:     analytics: 'Analytics',
+794:     anomalies: 'Wastage Alerts',
+795:     report: 'Report Issue',
+796:     reuse: 'Reuse & Savings',
+797:     settings: 'Settings'
+798:   };
+799: 
+800:   var App = {
+801:     current: 'dashboard',
+802:     reports: [],
+803: 
+804:     init: function () {
+805:       var self = this;
+806: 
+807:       /* Guard: no session -> back to the auth screen. */
+808:       var session = loadSession();
+809:       if (!session) {
+810:         window.location.replace('index.html');
+811:         return;
+812:       }
+813: 
+814:       this.renderUser(session);
+815:       this.bindNav();
+816:       this.bindUserMenu();
+817:       this.bindGlobalActions();
+818: 
+819:       var hash = (window.location.hash || '').replace('#', '');
+820:       this.go(TITLES[hash] ? hash : 'dashboard', true);

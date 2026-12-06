@@ -1,0 +1,22 @@
+﻿1191:     '<section class="card" style="margin-bottom:var(--space-6)">' +
+1192:       '<div class="card__header">' +
+1193:         '<div><h3 class="card__title">Wastage alerts</h3><p class="card__subtitle">Detected anomalies ranked by priority</p></div>' +
+1194:         '<button class="btn btn--ghost btn--sm" type="button" data-go="anomalies">Open alerts' + SVG.icon('chevronRight') + '</button>' +
+1195:       '</div>' +
+1196:       '<div class="card__body" style="padding:0">' +
+1197:         '<ul class="feed">' + feed + '</ul>' +
+1198:       '</div>' +
+1199:     '</section>';
+1200:   };
+1201: 
+1202:     var offset = circ - (pct / 100) * circ;
+1203: 
+1204:     var breakdown = Engine.scoreBreakdown().map(function (r) {
+1205:       return '<div class="score__row">' +
+1206:         '<div class="score__row-head">' +
+1207:           '<span class="score__row-label">' + esc(r.label) + '</span>' +
+1208:           '<span class="score__row-value">' + r.value + '%</span>' +
+1209:         '</div>' +
+1210:         '<div class="score__bar"><div class="score__bar-fill" style="width:' + r.value + '%"></div></div>' +
+1211:       '</div>';
+1212:     }).join('');

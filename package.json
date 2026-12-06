@@ -1,0 +1,17 @@
+{
+  "name": "smart-water-guardian",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Smart Water Guardian account-based water monitoring and history",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test",
+    "build": "node scripts/build-netlify.js"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.7"
+  }
+}

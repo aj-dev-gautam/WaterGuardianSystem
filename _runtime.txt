@@ -1,0 +1,14 @@
+﻿WORKDIR: C:\swg_test
+CHROME:  C:\Program Files\Google\Chrome\Application\chrome.exe
+
+=== 0. STORAGE PROBE (file://) ===
+exit 0
+result: NO MATCH (dom len 0)
+
+=== 1. LOGIN PAGE ===
+exit 0
+dom length: 0
+
+=== 2. LOGIN SCREENSHOT ===
+exit 0
+*** MISSING ***

@@ -1,0 +1,10 @@
+﻿=== BROWSER AVAILABILITY ===
+  C:\Program Files\Google\Chrome\Application\chrome.exe                  True
+  C:\Program Files (x86)\Google\Chrome\Application\chrome.exe            False
+  C:\Users\rajga\AppData\Local\Google\Chrome\Application\chrome.exe      False
+  C:\Program Files\Microsoft\Edge\Application\msedge.exe                 False
+  C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe           True
+  C:\Program Files\Mozilla Firefox\firefox.exe                           False
+  C:\Users\rajga\AppData\Local\Microsoft\Edge\Application\msedge.exe     False
+
+FOUND_BROWSER: C:\Program Files\Google\Chrome\Application\chrome.exe

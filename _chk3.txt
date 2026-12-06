@@ -1,0 +1,37 @@
+﻿1176:           '<div class="score__bar-fill" style="width:' + z.tankLevel + '%;background:' + tone + '"></div>' +
+1177:         '</div>' +
+1178:         '<div class="stat__foot"><span>Tank level ' + z.tankLevel + '%</span>' +
+1179:           '<span style="margin-left:auto">' + z.sensors + ' sensors</span></div>' +
+1180:       '</article>';
+1181:     }).join('');
+1182: 
+1183:               'Recovering RO reject water for irrigation avoids re-pumping fresh water. ' +
+1184:               'Monthly campus saving estimate: <strong>' + fmt(s.waterSavedMonthly) + ' L</strong>.' +
+1185:             '</p>' +
+1186:           '</div>' +
+1187:         '</div>' +
+1188:       '</section>' +
+1189:     '</div>' +
+1190: 
+1191:     '<section class="card" style="margin-bottom:var(--space-6)">' +
+1192:       '<div class="card__header">' +
+1193:         '<div><h3 class="card__title">Wastage alerts</h3><p class="card__subtitle">Detected anomalies ranked by priority</p></div>' +
+1194:         '<button class="btn btn--ghost btn--sm" type="button" data-go="anomalies">Open alerts' + SVG.icon('chevronRight') + '</button>' +
+1195:       '</div>' +
+1196:       '<div class="card__body" style="padding:0">' +
+1197:         '<ul class="feed">' + feed + '</ul>' +
+1198:       '</div>' +
+1199:     '</section>';
+1200:   };
+1201: 
+1202:     var offset = circ - (pct / 100) * circ;
+1203: 
+1204:     var breakdown = Engine.scoreBreakdown().map(function (r) {
+1205:       return '<div class="score__row">' +
+1206:         '<div class="score__row-head">' +
+1207:           '<span class="score__row-label">' + esc(r.label) + '</span>' +
+1208:           '<span class="score__row-value">' + r.value + '%</span>' +
+1209:         '</div>' +
+1210:         '<div class="score__bar"><div class="score__bar-fill" style="width:' + r.value + '%"></div></div>' +
+1211:       '</div>';
+1212:     }).join('');

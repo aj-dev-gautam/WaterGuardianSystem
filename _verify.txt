@@ -1,0 +1,119 @@
+﻿=== FILE INVENTORY ===
+  F:\Water Guardian System\.clinerules.txt              0 bytes
+  F:\Water Guardian System\clinerules_copy.txt          0 bytes
+  F:\Water Guardian System\dashboard.html           10315 bytes
+  F:\Water Guardian System\index.html               20584 bytes
+  F:\Water Guardian System\SMART WATER GUARDIAN.pptx   244226 bytes
+  F:\Water Guardian System\assets\css\app.css       22423 bytes
+  F:\Water Guardian System\assets\css\auth.css      10937 bytes
+  F:\Water Guardian System\assets\css\components.css    22114 bytes
+  F:\Water Guardian System\assets\css\tokens.css     7646 bytes
+  F:\Water Guardian System\assets\css\_parts\01-tokens.css     4094 bytes
+  F:\Water Guardian System\assets\css\_parts\02-base.css     3211 bytes
+  F:\Water Guardian System\assets\css\_parts\03-buttons.css     3478 bytes
+  F:\Water Guardian System\assets\css\_parts\04-forms.css     4821 bytes
+  F:\Water Guardian System\assets\css\_parts\05-checkbox.css     4406 bytes
+  F:\Water Guardian System\assets\css\_parts\06-cards.css     3491 bytes
+  F:\Water Guardian System\assets\css\_parts\07-widgets.css     5536 bytes
+  F:\Water Guardian System\assets\css\_parts\08-auth-brand.css     3191 bytes
+  F:\Water Guardian System\assets\css\_parts\09-auth-hero.css     3358 bytes
+  F:\Water Guardian System\assets\css\_parts\10-auth-form.css     4035 bytes
+  F:\Water Guardian System\assets\css\_parts\11-app-shell.css     3292 bytes
+  F:\Water Guardian System\assets\css\_parts\12-app-topbar.css     5218 bytes
+  F:\Water Guardian System\assets\css\_parts\13-stats.css     2980 bytes
+  F:\Water Guardian System\assets\css\_parts\14-zone-table.css     4236 bytes
+  F:\Water Guardian System\assets\css\_parts\15-dashboard-widgets.css     6352 bytes
+  F:\Water Guardian System\assets\js\app.js         53539 bytes
+  F:\Water Guardian System\assets\js\auth.js        14806 bytes
+  F:\Water Guardian System\assets\js\engine.js       9548 bytes
+  F:\Water Guardian System\assets\js\icons.js        8963 bytes
+  F:\Water Guardian System\assets\js\segmented.js     1452 bytes
+  F:\Water Guardian System\assets\js\storage.js      2700 bytes
+
+=== JS STRUCTURAL CHECK ===
+  assets\js\icons.js     braces 9/9  parens 9/9  brackets 2/2
+  assets\js\engine.js    braces 50/50  parens 72/72  brackets 8/8
+  assets\js\auth.js      braces 75/75  parens 289/289  brackets 26/26
+  assets\js\app.js       braces 130/130  parens 571/571  brackets 30/30
+
+=== HTML ASSET REFERENCES ===
+  index.html       -> assets/css/tokens.css            OK
+  index.html       -> assets/css/components.css        OK
+  index.html       -> assets/css/auth.css              OK
+  index.html       -> #auth-panel                      *** MISSING ***
+  index.html       -> #                                *** MISSING ***
+  index.html       -> #                                *** MISSING ***
+  index.html       -> #                                *** MISSING ***
+  index.html       -> assets/js/icons.js               OK
+  index.html       -> assets/js/storage.js             OK
+  index.html       -> assets/js/segmented.js           OK
+  index.html       -> assets/js/auth.js                OK
+  dashboard.html   -> assets/css/tokens.css            OK
+  dashboard.html   -> assets/css/components.css        OK
+  dashboard.html   -> assets/css/app.css               OK
+  dashboard.html   -> #main-content                    *** MISSING ***
+  dashboard.html   -> #dashboard                       *** MISSING ***
+  dashboard.html   -> #zones                           *** MISSING ***
+  dashboard.html   -> #analytics                       *** MISSING ***
+  dashboard.html   -> #anomalies                       *** MISSING ***
+  dashboard.html   -> #report                          *** MISSING ***
+  dashboard.html   -> #reuse                           *** MISSING ***
+  dashboard.html   -> #settings                        *** MISSING ***
+  dashboard.html   -> assets/js/icons.js               OK
+  dashboard.html   -> assets/js/storage.js             OK
+  dashboard.html   -> assets/js/segmented.js           OK
+  dashboard.html   -> assets/js/engine.js              OK
+  dashboard.html   -> assets/js/app.js                 OK
+
+=== CSS CUSTOM PROPERTY CHECK ===
+  defined: 111
+  used: 107
+  *** UNDEFINED: --stat-accent
+  *** UNDEFINED: --btn-fg
+  *** UNDEFINED: --btn-border
+  *** UNDEFINED: --btn-bg
+  *** UNDEFINED: --stat-icon-bg
+  *** UNDEFINED: --btn-shadow
+
+=== CSS BRACE BALANCE ===
+  app.css            155/155 OK
+  auth.css           72/72 OK
+  components.css     151/151 OK
+  tokens.css         28/28 OK
+
+=== HTML STRUCTURE ===
+  -- index.html --
+     OK - all tags balanced
+  -- dashboard.html --
+     OK - all tags balanced
+
+=== JS -> HTML ID REFERENCES ===
+  ids defined: 29
+  *** NO SUCH ID: #set-email
+  *** NO SUCH ID: #report-type
+  *** NO SUCH ID: #report-list
+  *** NO SUCH ID: #report-count
+  *** NO SUCH ID: #set-role
+  *** NO SUCH ID: #report-location
+  *** NO SUCH ID: #report-zone
+  *** NO SUCH ID: #report-form
+  *** NO SUCH ID: #set-critical
+  *** NO SUCH ID: #set-name
+  *** NO SUCH ID: #set-warning
+  *** NO SUCH ID: #set-overflow
+  *** NO SUCH ID: #report-notes
+
+=== ICON NAME CHECK ===
+  icons defined: 65
+  OK - all SVG.icon() names are defined
+
+=== BLUEPRINT FIGURE TRACEABILITY ===
+  Hostel A baseline 8000             FOUND
+  Hostel A current 12500             FOUND
+  Score 76/100                       FOUND
+  25000 L/month saved                FOUND
+  RO reject 500 L/day                FOUND
+  Reuse 400 L/day                    FOUND
+  Warning threshold 15%              FOUND
+  Critical threshold 30%             FOUND
+  Overflow 95%                       FOUND

@@ -1,0 +1,687 @@
+﻿CHARS=53521 LINES=1213
+=== SCAN ERRORS (662) ===
+MISMATCH: ')' at line 5 vs '(' opened at line 5
+MISMATCH: ')' at line 8 vs '(' opened at line 8
+MISMATCH: ')' at line 8 vs '(' opened at line 8
+MISMATCH: ')' at line 8 vs '(' opened at line 8
+EXTRA CLOSER '}' at line 8
+MISMATCH: ')' at line 9 vs '(' opened at line 9
+MISMATCH: ')' at line 9 vs '(' opened at line 9
+MISMATCH: ')' at line 9 vs '(' opened at line 9
+EXTRA CLOSER ')' at line 9
+EXTRA CLOSER '}' at line 9
+MISMATCH: ')' at line 10 vs '(' opened at line 10
+MISMATCH: ')' at line 11 vs '(' opened at line 11
+MISMATCH: ')' at line 12 vs '(' opened at line 12
+MISMATCH: ')' at line 12 vs '(' opened at line 12
+MISMATCH: ')' at line 12 vs '(' opened at line 12
+MISMATCH: ')' at line 13 vs '(' opened at line 13
+MISMATCH: ')' at line 13 vs '(' opened at line 13
+EXTRA CLOSER '}' at line 14
+MISMATCH: ')' at line 15 vs '(' opened at line 15
+MISMATCH: ')' at line 15 vs '(' opened at line 15
+MISMATCH: ')' at line 15 vs '(' opened at line 15
+EXTRA CLOSER '}' at line 15
+MISMATCH: ')' at line 20 vs '(' opened at line 20
+MISMATCH: ')' at line 21 vs '(' opened at line 21
+EXTRA CLOSER '}' at line 22
+MISMATCH: ')' at line 24 vs '(' opened at line 24
+MISMATCH: ')' at line 25 vs '(' opened at line 25
+EXTRA CLOSER '}' at line 26
+MISMATCH: ')' at line 28 vs '(' opened at line 28
+MISMATCH: ')' at line 29 vs '(' opened at line 29
+MISMATCH: ')' at line 30 vs '(' opened at line 30
+MISMATCH: ')' at line 30 vs '(' opened at line 30
+MISMATCH: ')' at line 30 vs '(' opened at line 30
+MISMATCH: ')' at line 31 vs '(' opened at line 31
+MISMATCH: ')' at line 31 vs '(' opened at line 31
+MISMATCH: ')' at line 31 vs '(' opened at line 31
+EXTRA CLOSER '}' at line 31
+EXTRA CLOSER ')' at line 31
+MISMATCH: ')' at line 31 vs '(' opened at line 31
+EXTRA CLOSER '}' at line 32
+MISMATCH: ')' at line 37 vs '(' opened at line 37
+MISMATCH: ')' at line 38 vs '(' opened at line 38
+MISMATCH: ')' at line 39 vs '(' opened at line 39
+MISMATCH: ')' at line 40 vs '(' opened at line 40
+MISMATCH: ')' at line 42 vs '(' opened at line 42
+MISMATCH: ')' at line 43 vs '(' opened at line 43
+MISMATCH: ')' at line 44 vs '(' opened at line 44
+EXTRA CLOSER '}' at line 45
+MISMATCH: ')' at line 48 vs '(' opened at line 48
+MISMATCH: ')' at line 49 vs '(' opened at line 49
+MISMATCH: ')' at line 51 vs '(' opened at line 51
+MISMATCH: ')' at line 53 vs '(' opened at line 53
+MISMATCH: ')' at line 54 vs '(' opened at line 54
+MISMATCH: ')' at line 54 vs '(' opened at line 54
+MISMATCH: ')' at line 55 vs '(' opened at line 55
+MISMATCH: ')' at line 57 vs '(' opened at line 57
+MISMATCH: ')' at line 58 vs '(' opened at line 58
+MISMATCH: ')' at line 59 vs '(' opened at line 59
+MISMATCH: ')' at line 60 vs '(' opened at line 60
+MISMATCH: ')' at line 60 vs '(' opened at line 60
+EXTRA CLOSER '}' at line 61
+EXTRA CLOSER ')' at line 61
+EXTRA CLOSER '}' at line 62
+EXTRA CLOSER ')' at line 62
+EXTRA CLOSER '}' at line 63
+MISMATCH: ')' at line 68 vs '(' opened at line 68
+MISMATCH: ')' at line 70 vs '(' opened at line 70
+MISMATCH: ')' at line 73 vs '(' opened at line 73
+MISMATCH: ')' at line 73 vs '(' opened at line 73
+EXTRA CLOSER '}' at line 74
+MISMATCH: ')' at line 79 vs '(' opened at line 79
+MISMATCH: ')' at line 80 vs '(' opened at line 80
+MISMATCH: ')' at line 82 vs '(' opened at line 82
+MISMATCH: ')' at line 83 vs '(' opened at line 83
+EXTRA CLOSER ')' at line 83
+MISMATCH: ')' at line 85 vs '(' opened at line 85
+EXTRA CLOSER '}' at line 87
+MISMATCH: ')' at line 89 vs '(' opened at line 89
+MISMATCH: ')' at line 91 vs '(' opened at line 91
+EXTRA CLOSER ')' at line 91
+EXTRA CLOSER '}' at line 104
+MISMATCH: ')' at line 106 vs '(' opened at line 106
+MISMATCH: ')' at line 107 vs '(' opened at line 107
+MISMATCH: '}' at line 109 vs '{' opened at line 107
+MISMATCH: ')' at line 110 vs '(' opened at line 110
+MISMATCH: '}' at line 112 vs '{' opened at line 110
+EXTRA CLOSER '}' at line 114
+MISMATCH: '}' at line 120 vs '{' opened at line 120
+MISMATCH: ')' at line 123 vs '(' opened at line 123
+MISMATCH: ')' at line 124 vs '(' opened at line 124
+MISMATCH: ')' at line 125 vs '(' opened at line 125
+MISMATCH: ')' at line 126 vs '(' opened at line 126
+MISMATCH: ')' at line 127 vs '(' opened at line 127
+MISMATCH: '}' at line 134 vs '{' opened at line 134
+EXTRA CLOSER '}' at line 135
+EXTRA CLOSER ')' at line 135
+MISMATCH: ')' at line 138 vs '(' opened at line 138
+MISMATCH: '}' at line 140 vs '{' opened at line 140
+EXTRA CLOSER '}' at line 141
+EXTRA CLOSER ')' at line 141
+MISMATCH: ')' at line 144 vs '(' opened at line 144
+MISMATCH: '}' at line 146 vs '{' opened at line 146
+MISMATCH: ')' at line 147 vs '(' opened at line 147
+EXTRA CLOSER '}' at line 148
+EXTRA CLOSER ')' at line 148
+MISMATCH: '}' at line 153 vs '{' opened at line 153
+EXTRA CLOSER '}' at line 155
+EXTRA CLOSER ')' at line 155
+EXTRA CLOSER ']' at line 156
+MISMATCH: ')' at line 156 vs '(' opened at line 156
+MISMATCH: ')' at line 159 vs '(' opened at line 159
+MISMATCH: ')' at line 161 vs '(' opened at line 161
+MISMATCH: ')' at line 161 vs '(' opened at line 161
+MISMATCH: ')' at line 162 vs '(' opened at line 162
+MISMATCH: ')' at line 163 vs '(' opened at line 163
+MISMATCH: ')' at line 164 vs '(' opened at line 164
+MISMATCH: ')' at line 165 vs '(' opened at line 165
+MISMATCH: ')' at line 167 vs '(' opened at line 167
+EXTRA CLOSER '}' at line 169
+EXTRA CLOSER ')' at line 169
+MISMATCH: ')' at line 169 vs '(' opened at line 169
+MISMATCH: ')' at line 172 vs '(' opened at line 172
+MISMATCH: ')' at line 172 vs '(' opened at line 172
+MISMATCH: ']' at line 173 vs '[' opened at line 173
+MISMATCH: ')' at line 176 vs '(' opened at line 176
+MISMATCH: ')' at line 178 vs '(' opened at line 178
+MISMATCH: ')' at line 179 vs '(' opened at line 179
+MISMATCH: ')' at line 182 vs '(' opened at line 182
+MISMATCH: ')' at line 183 vs '(' opened at line 183
+EXTRA CLOSER '}' at line 186
+EXTRA CLOSER ')' at line 186
+MISMATCH: ')' at line 186 vs '(' opened at line 186
+MISMATCH: ')' at line 189 vs '(' opened at line 189
+MISMATCH: '}' at line 189 vs '{' opened at line 189
+EXTRA CLOSER ')' at line 189
+EXTRA CLOSER ')' at line 189
+MISMATCH: ')' at line 190 vs '(' opened at line 190
+MISMATCH: ')' at line 191 vs '(' opened at line 191
+EXTRA CLOSER ')' at line 191
+MISMATCH: ')' at line 194 vs '(' opened at line 194
+MISMATCH: ')' at line 194 vs '(' opened at line 194
+MISMATCH: ')' at line 195 vs '(' opened at line 195
+EXTRA CLOSER '}' at line 197
+EXTRA CLOSER ')' at line 197
+MISMATCH: ')' at line 197 vs '(' opened at line 197
+MISMATCH: ')' at line 210 vs '(' opened at line 210
+MISMATCH: ')' at line 211 vs '(' opened at line 211
+MISMATCH: ')' at line 221 vs '(' opened at line 221
+MISMATCH: ')' at line 251 vs '(' opened at line 251
+MISMATCH: ')' at line 251 vs '(' opened at line 251
+MISMATCH: ')' at line 304 vs '(' opened at line 304
+MISMATCH: ')' at line 305 vs '(' opened at line 305
+MISMATCH: ')' at line 306 vs '(' opened at line 306
+MISMATCH: ')' at line 308 vs '(' opened at line 308
+MISMATCH: ')' at line 308 vs '(' opened at line 308
+MISMATCH: ')' at line 309 vs '(' opened at line 309
+MISMATCH: ')' at line 310 vs '(' opened at line 310
+MISMATCH: ')' at line 311 vs '(' opened at line 311
+MISMATCH: ')' at line 312 vs '(' opened at line 312
+MISMATCH: ')' at line 315 vs '(' opened at line 315
+EXTRA CLOSER '}' at line 317
+EXTRA CLOSER ')' at line 317
+MISMATCH: ')' at line 317 vs '(' opened at line 317
+MISMATCH: ')' at line 319 vs '(' opened at line 319
+MISMATCH: ')' at line 325 vs '(' opened at line 325
+MISMATCH: ')' at line 325 vs '(' opened at line 325
+MISMATCH: ')' at line 326 vs '(' opened at line 326
+MISMATCH: ')' at line 328 vs '(' opened at line 328
+MISMATCH: ')' at line 331 vs '(' opened at line 331
+MISMATCH: ')' at line 332 vs '(' opened at line 332
+MISMATCH: ')' at line 333 vs '(' opened at line 333
+MISMATCH: ')' at line 343 vs '(' opened at line 343
+EXTRA CLOSER '}' at line 367
+MISMATCH: ')' at line 371 vs '(' opened at line 371
+MISMATCH: ')' at line 372 vs '(' opened at line 372
+MISMATCH: ')' at line 374 vs '(' opened at line 374
+MISMATCH: ']' at line 375 vs '[' opened at line 375
+MISMATCH: ')' at line 378 vs '(' opened at line 378
+MISMATCH: ')' at line 380 vs '(' opened at line 380
+MISMATCH: ')' at line 381 vs '(' opened at line 381
+MISMATCH: ')' at line 383 vs '(' opened at line 383
+MISMATCH: ')' at line 384 vs '(' opened at line 384
+MISMATCH: ')' at line 388 vs '(' opened at line 388
+MISMATCH: ')' at line 389 vs '(' opened at line 389
+MISMATCH: ')' at line 390 vs '(' opened at line 390
+EXTRA CLOSER '}' at line 393
+EXTRA CLOSER ')' at line 393
+MISMATCH: ')' at line 393 vs '(' opened at line 393
+MISMATCH: ')' at line 402 vs '(' opened at line 402
+MISMATCH: ')' at line 407 vs '(' opened at line 407
+MISMATCH: ')' at line 414 vs '(' opened at line 414
+MISMATCH: ')' at line 415 vs '(' opened at line 415
+MISMATCH: ')' at line 415 vs '(' opened at line 415
+MISMATCH: ')' at line 416 vs '(' opened at line 416
+MISMATCH: ')' at line 416 vs '(' opened at line 416
+EXTRA CLOSER '}' at line 417
+EXTRA CLOSER ')' at line 417
+MISMATCH: ')' at line 417 vs '(' opened at line 417
+MISMATCH: ']' at line 420 vs '[' opened at line 419
+MISMATCH: ')' at line 420 vs '(' opened at line 420
+MISMATCH: ')' at line 421 vs '(' opened at line 421
+MISMATCH: ')' at line 421 vs '(' opened at line 421
+EXTRA CLOSER '}' at line 422
+EXTRA CLOSER ')' at line 422
+MISMATCH: ')' at line 422 vs '(' opened at line 422
+MISMATCH: ')' at line 457 vs '(' opened at line 457
+MISMATCH: ')' at line 460 vs '(' opened at line 460
+MISMATCH: ')' at line 477 vs '(' opened at line 477
+MISMATCH: ')' at line 483 vs '(' opened at line 483
+MISMATCH: ')' at line 490 vs '(' opened at line 490
+MISMATCH: ')' at line 502 vs '(' opened at line 502
+MISMATCH: ')' at line 507 vs '(' opened at line 507
+MISMATCH: ')' at line 508 vs '(' opened at line 508
+MISMATCH: ')' at line 509 vs '(' opened at line 509
+MISMATCH: ')' at line 522 vs '(' opened at line 522
+MISMATCH: '}' at line 524 vs '{' opened at line 524
+EXTRA CLOSER '}' at line 525
+EXTRA CLOSER ')' at line 525
+MISMATCH: '}' at line 531 vs '{' opened at line 526
+EXTRA CLOSER ')' at line 531
+MISMATCH: '}' at line 536 vs '{' opened at line 536
+EXTRA CLOSER '}' at line 537
+EXTRA CLOSER ')' at line 537
+MISMATCH: '}' at line 543 vs '{' opened at line 538
+EXTRA CLOSER ')' at line 543
+MISMATCH: ')' at line 570 vs '(' opened at line 570
+MISMATCH: ')' at line 585 vs '(' opened at line 585
+MISMATCH: ')' at line 588 vs '(' opened at line 588
+MISMATCH: ')' at line 591 vs '(' opened at line 591
+MISMATCH: ')' at line 594 vs '(' opened at line 594
+MISMATCH: ')' at line 599 vs '(' opened at line 599
+MISMATCH: ')' at line 600 vs '(' opened at line 600
+MISMATCH: ')' at line 601 vs '(' opened at line 601
+MISMATCH: ')' at line 602 vs '(' opened at line 602
+MISMATCH: '}' at line 602 vs '{' opened at line 602
+EXTRA CLOSER ')' at line 602
+EXTRA CLOSER ')' at line 602
+MISMATCH: ')' at line 604 vs '(' opened at line 604
+MISMATCH: ')' at line 605 vs '(' opened at line 605
+EXTRA CLOSER ')' at line 605
+MISMATCH: ')' at line 608 vs '(' opened at line 608
+MISMATCH: ')' at line 608 vs '(' opened at line 608
+MISMATCH: ')' at line 609 vs '(' opened at line 609
+EXTRA CLOSER '}' at line 611
+EXTRA CLOSER ')' at line 611
+MISMATCH: ')' at line 611 vs '(' opened at line 611
+MISMATCH: ')' at line 614 vs '(' opened at line 614
+MISMATCH: ')' at line 614 vs '(' opened at line 614
+MISMATCH: '}' at line 614 vs '{' opened at line 614
+EXTRA CLOSER ')' at line 614
+MISMATCH: ')' at line 615 vs '(' opened at line 615
+MISMATCH: ')' at line 618 vs '(' opened at line 618
+MISMATCH: ')' at line 620 vs '(' opened at line 620
+MISMATCH: ')' at line 620 vs '(' opened at line 620
+MISMATCH: ')' at line 621 vs '(' opened at line 621
+MISMATCH: ')' at line 621 vs '(' opened at line 621
+MISMATCH: ')' at line 624 vs '(' opened at line 624
+MISMATCH: ')' at line 625 vs '(' opened at line 625
+EXTRA CLOSER '}' at line 628
+EXTRA CLOSER ')' at line 628
+MISMATCH: ')' at line 628 vs '(' opened at line 628
+MISMATCH: ')' at line 638 vs '(' opened at line 638
+MISMATCH: ')' at line 645 vs '(' opened at line 645
+EXTRA CLOSER ')' at line 645
+EXTRA CLOSER '}' at line 648
+EXTRA CLOSER ')' at line 648
+MISMATCH: ')' at line 651 vs '(' opened at line 651
+MISMATCH: '}' at line 653 vs '{' opened at line 653
+EXTRA CLOSER '}' at line 654
+EXTRA CLOSER ')' at line 654
+MISMATCH: '}' at line 660 vs '{' opened at line 655
+EXTRA CLOSER ')' at line 660
+MISMATCH: '}' at line 666 vs '{' opened at line 661
+EXTRA CLOSER ')' at line 666
+MISMATCH: ')' at line 689 vs '(' opened at line 689
+EXTRA CLOSER '}' at line 703
+MISMATCH: ')' at line 705 vs '(' opened at line 705
+MISMATCH: ')' at line 705 vs '(' opened at line 705
+MISMATCH: ')' at line 709 vs '(' opened at line 709
+MISMATCH: ')' at line 710 vs '(' opened at line 710
+MISMATCH: '}' at line 710 vs '{' opened at line 710
+MISMATCH: ')' at line 729 vs '(' opened at line 729
+MISMATCH: ')' at line 730 vs '(' opened at line 730
+MISMATCH: ')' at line 736 vs '(' opened at line 736
+MISMATCH: ')' at line 737 vs '(' opened at line 737
+MISMATCH: ')' at line 744 vs '(' opened at line 744
+MISMATCH: ')' at line 745 vs '(' opened at line 745
+MISMATCH: ')' at line 749 vs '(' opened at line 749
+MISMATCH: ')' at line 779 vs '(' opened at line 779
+EXTRA CLOSER '}' at line 783
+MISMATCH: '}' at line 798 vs '{' opened at line 790
+MISMATCH: ']' at line 802 vs '[' opened at line 802
+MISMATCH: ')' at line 804 vs '(' opened at line 804
+MISMATCH: ')' at line 808 vs '(' opened at line 808
+MISMATCH: ')' at line 809 vs '(' opened at line 809
+MISMATCH: ')' at line 810 vs '(' opened at line 810
+EXTRA CLOSER '}' at line 812
+MISMATCH: ')' at line 814 vs '(' opened at line 814
+MISMATCH: ')' at line 815 vs '(' opened at line 815
+MISMATCH: ')' at line 816 vs '(' opened at line 816
+MISMATCH: ')' at line 817 vs '(' opened at line 817
+MISMATCH: ')' at line 819 vs '(' opened at line 819
+MISMATCH: ')' at line 819 vs '(' opened at line 819
+MISMATCH: ']' at line 820 vs '[' opened at line 820
+EXTRA CLOSER ')' at line 820
+EXTRA CLOSER '}' at line 821
+MISMATCH: ')' at line 823 vs '(' opened at line 823
+MISMATCH: ')' at line 827 vs '(' opened at line 827
+MISMATCH: ')' at line 827 vs '(' opened at line 827
+MISMATCH: ')' at line 827 vs '(' opened at line 827
+EXTRA CLOSER '}' at line 827
+MISMATCH: ')' at line 828 vs '(' opened at line 828
+MISMATCH: ')' at line 829 vs '(' opened at line 829
+MISMATCH: ')' at line 830 vs '(' opened at line 830
+MISMATCH: ')' at line 831 vs '(' opened at line 831
+MISMATCH: ')' at line 832 vs '(' opened at line 832
+EXTRA CLOSER ')' at line 832
+EXTRA CLOSER '}' at line 833
+MISMATCH: ')' at line 835 vs '(' opened at line 835
+MISMATCH: ')' at line 837 vs '(' opened at line 837
+MISMATCH: ')' at line 837 vs '(' opened at line 837
+MISMATCH: ')' at line 838 vs '(' opened at line 838
+MISMATCH: ')' at line 839 vs '(' opened at line 839
+MISMATCH: ')' at line 840 vs '(' opened at line 840
+EXTRA CLOSER ')' at line 840
+EXTRA CLOSER '}' at line 841
+EXTRA CLOSER ')' at line 841
+EXTRA CLOSER '}' at line 842
+EXTRA CLOSER ')' at line 842
+MISMATCH: ')' at line 844 vs '(' opened at line 844
+MISMATCH: ')' at line 845 vs '(' opened at line 845
+MISMATCH: ')' at line 845 vs '(' opened at line 845
+MISMATCH: ']' at line 846 vs '[' opened at line 846
+EXTRA CLOSER ')' at line 846
+MISMATCH: ')' at line 846 vs '(' opened at line 846
+EXTRA CLOSER '}' at line 847
+EXTRA CLOSER ')' at line 847
+EXTRA CLOSER '}' at line 848
+MISMATCH: ')' at line 850 vs '(' opened at line 850
+MISMATCH: ']' at line 851 vs '[' opened at line 851
+EXTRA CLOSER ')' at line 851
+MISMATCH: ')' at line 854 vs '(' opened at line 854
+MISMATCH: ')' at line 856 vs '(' opened at line 856
+MISMATCH: ')' at line 859 vs '(' opened at line 859
+EXTRA CLOSER ')' at line 859
+MISMATCH: ')' at line 859 vs '(' opened at line 859
+MISMATCH: ')' at line 860 vs '(' opened at line 860
+MISMATCH: ')' at line 860 vs '(' opened at line 860
+EXTRA CLOSER ')' at line 860
+EXTRA CLOSER '}' at line 860
+EXTRA CLOSER ')' at line 860
+EXTRA CLOSER '}' at line 861
+EXTRA CLOSER ')' at line 861
+MISMATCH: ')' at line 863 vs '(' opened at line 863
+EXTRA CLOSER ')' at line 863
+MISMATCH: ')' at line 863 vs '(' opened at line 863
+MISMATCH: ')' at line 864 vs '(' opened at line 864
+MISMATCH: ')' at line 865 vs '(' opened at line 865
+MISMATCH: ')' at line 866 vs '(' opened at line 866
+EXTRA CLOSER '}' at line 867
+EXTRA CLOSER ')' at line 867
+EXTRA CLOSER '}' at line 868
+EXTRA CLOSER ')' at line 868
+MISMATCH: ')' at line 870 vs '(' opened at line 870
+EXTRA CLOSER ')' at line 870
+MISMATCH: ')' at line 870 vs '(' opened at line 870
+MISMATCH: ')' at line 871 vs '(' opened at line 871
+MISMATCH: ')' at line 871 vs '(' opened at line 871
+EXTRA CLOSER '}' at line 871
+EXTRA CLOSER ')' at line 871
+EXTRA CLOSER '}' at line 872
+EXTRA CLOSER ')' at line 872
+MISMATCH: ')' at line 874 vs '(' opened at line 874
+EXTRA CLOSER ')' at line 874
+MISMATCH: ')' at line 874 vs '(' opened at line 874
+MISMATCH: ')' at line 875 vs '(' opened at line 875
+MISMATCH: ')' at line 876 vs '(' opened at line 876
+EXTRA CLOSER ')' at line 876
+EXTRA CLOSER '}' at line 877
+EXTRA CLOSER ')' at line 877
+EXTRA CLOSER '}' at line 878
+EXTRA CLOSER ')' at line 878
+MISMATCH: ')' at line 880 vs '(' opened at line 880
+MISMATCH: ')' at line 880 vs '(' opened at line 880
+MISMATCH: ')' at line 881 vs '(' opened at line 881
+MISMATCH: ')' at line 881 vs '(' opened at line 881
+EXTRA CLOSER '}' at line 882
+MISMATCH: ')' at line 884 vs '(' opened at line 884
+MISMATCH: ')' at line 886 vs '(' opened at line 886
+MISMATCH: ')' at line 887 vs '(' opened at line 887
+MISMATCH: ')' at line 889 vs '(' opened at line 889
+MISMATCH: ')' at line 890 vs '(' opened at line 890
+MISMATCH: ')' at line 892 vs '(' opened at line 892
+MISMATCH: ')' at line 893 vs '(' opened at line 893
+MISMATCH: ')' at line 894 vs '(' opened at line 894
+MISMATCH: ')' at line 896 vs '(' opened at line 896
+EXTRA CLOSER ')' at line 896
+MISMATCH: ')' at line 897 vs '(' opened at line 897
+MISMATCH: ')' at line 898 vs '(' opened at line 898
+MISMATCH: ')' at line 899 vs '(' opened at line 899
+EXTRA CLOSER '}' at line 901
+MISMATCH: ')' at line 903 vs '(' opened at line 903
+MISMATCH: ')' at line 904 vs '(' opened at line 904
+MISMATCH: ')' at line 906 vs '(' opened at line 906
+MISMATCH: ')' at line 908 vs '(' opened at line 908
+MISMATCH: ')' at line 909 vs '(' opened at line 909
+MISMATCH: ')' at line 910 vs '(' opened at line 910
+EXTRA CLOSER '}' at line 914
+EXTRA CLOSER ')' at line 914
+MISMATCH: ')' at line 917 vs '(' opened at line 917
+MISMATCH: ')' at line 919 vs '(' opened at line 919
+MISMATCH: ')' at line 920 vs '(' opened at line 920
+EXTRA CLOSER '}' at line 921
+EXTRA CLOSER ')' at line 921
+EXTRA CLOSER '}' at line 922
+MISMATCH: ')' at line 924 vs '(' opened at line 924
+MISMATCH: ')' at line 925 vs '(' opened at line 925
+MISMATCH: ')' at line 926 vs '(' opened at line 926
+MISMATCH: ')' at line 927 vs '(' opened at line 927
+MISMATCH: ')' at line 929 vs '(' opened at line 929
+MISMATCH: ')' at line 932 vs '(' opened at line 932
+MISMATCH: ')' at line 933 vs '(' opened at line 933
+MISMATCH: ')' at line 934 vs '(' opened at line 934
+MISMATCH: ')' at line 935 vs '(' opened at line 935
+MISMATCH: ')' at line 937 vs '(' opened at line 937
+MISMATCH: ')' at line 938 vs '(' opened at line 938
+MISMATCH: ')' at line 939 vs '(' opened at line 939
+EXTRA CLOSER '}' at line 940
+MISMATCH: ')' at line 942 vs '(' opened at line 942
+MISMATCH: ')' at line 943 vs '(' opened at line 943
+MISMATCH: ')' at line 944 vs '(' opened at line 944
+MISMATCH: ')' at line 945 vs '(' opened at line 945
+EXTRA CLOSER '}' at line 946
+EXTRA CLOSER ')' at line 946
+MISMATCH: ')' at line 948 vs '(' opened at line 948
+MISMATCH: ')' at line 949 vs '(' opened at line 949
+EXTRA CLOSER ')' at line 949
+MISMATCH: ')' at line 949 vs '(' opened at line 949
+EXTRA CLOSER '}' at line 950
+EXTRA CLOSER ')' at line 950
+MISMATCH: ')' at line 952 vs '(' opened at line 952
+MISMATCH: ')' at line 953 vs '(' opened at line 953
+MISMATCH: ')' at line 953 vs '(' opened at line 953
+EXTRA CLOSER '}' at line 954
+EXTRA CLOSER ')' at line 954
+MISMATCH: ')' at line 956 vs '(' opened at line 956
+MISMATCH: ')' at line 957 vs '(' opened at line 957
+MISMATCH: ')' at line 958 vs '(' opened at line 958
+MISMATCH: ')' at line 959 vs '(' opened at line 959
+MISMATCH: ')' at line 960 vs '(' opened at line 960
+MISMATCH: ')' at line 961 vs '(' opened at line 961
+MISMATCH: ')' at line 961 vs '(' opened at line 961
+EXTRA CLOSER '}' at line 961
+EXTRA CLOSER ')' at line 961
+EXTRA CLOSER '}' at line 962
+EXTRA CLOSER ')' at line 962
+EXTRA CLOSER '}' at line 963
+MISMATCH: ')' at line 965 vs '(' opened at line 965
+MISMATCH: ')' at line 966 vs '(' opened at line 966
+MISMATCH: ')' at line 967 vs '(' opened at line 967
+MISMATCH: ')' at line 967 vs '(' opened at line 967
+EXTRA CLOSER '}' at line 967
+MISMATCH: ')' at line 967 vs '(' opened at line 967
+EXTRA CLOSER ')' at line 967
+EXTRA CLOSER '}' at line 968
+MISMATCH: ')' at line 970 vs '(' opened at line 970
+MISMATCH: ')' at line 971 vs '(' opened at line 971
+MISMATCH: ')' at line 972 vs '(' opened at line 972
+MISMATCH: ')' at line 972 vs '(' opened at line 972
+EXTRA CLOSER '}' at line 972
+MISMATCH: ')' at line 972 vs '(' opened at line 972
+EXTRA CLOSER ')' at line 972
+EXTRA CLOSER '}' at line 973
+EXTRA CLOSER '}' at line 974
+MISMATCH: ')' at line 976 vs '(' opened at line 976
+MISMATCH: ')' at line 979 vs '(' opened at line 979
+MISMATCH: ')' at line 980 vs '(' opened at line 980
+MISMATCH: ')' at line 981 vs '(' opened at line 981
+MISMATCH: ')' at line 982 vs '(' opened at line 982
+MISMATCH: ')' at line 984 vs '(' opened at line 983
+EXTRA CLOSER '}' at line 985
+EXTRA CLOSER ')' at line 985
+EXTRA CLOSER '}' at line 986
+MISMATCH: ')' at line 988 vs '(' opened at line 988
+MISMATCH: ')' at line 989 vs '(' opened at line 989
+MISMATCH: ')' at line 990 vs '(' opened at line 990
+MISMATCH: ')' at line 991 vs '(' opened at line 991
+MISMATCH: ')' at line 992 vs '(' opened at line 992
+MISMATCH: ')' at line 992 vs '(' opened at line 992
+MISMATCH: ')' at line 993 vs '(' opened at line 993
+MISMATCH: ')' at line 995 vs '(' opened at line 995
+MISMATCH: ')' at line 995 vs '(' opened at line 995
+MISMATCH: ')' at line 996 vs '(' opened at line 996
+MISMATCH: ')' at line 996 vs '(' opened at line 996
+MISMATCH: ')' at line 996 vs '(' opened at line 996
+MISMATCH: ')' at line 996 vs '(' opened at line 996
+EXTRA CLOSER '}' at line 997
+EXTRA CLOSER ')' at line 997
+MISMATCH: ']' at line 997 vs '[' opened at line 997
+MISMATCH: ')' at line 999 vs '(' opened at line 999
+MISMATCH: ')' at line 1000 vs '(' opened at line 1000
+MISMATCH: ')' at line 1001 vs '(' opened at line 1001
+EXTRA CLOSER '}' at line 1002
+MISMATCH: ')' at line 1003 vs '(' opened at line 1003
+EXTRA CLOSER ')' at line 1003
+EXTRA CLOSER '}' at line 1004
+EXTRA CLOSER '}' at line 1005
+EXTRA CLOSER ')' at line 1005
+EXTRA CLOSER '}' at line 1006
+EXTRA CLOSER '}' at line 1007
+MISMATCH: ')' at line 1009 vs '(' opened at line 1009
+MISMATCH: ')' at line 1012 vs '(' opened at line 1012
+EXTRA CLOSER ')' at line 1012
+MISMATCH: ')' at line 1012 vs '(' opened at line 1012
+MISMATCH: ')' at line 1013 vs '(' opened at line 1013
+MISMATCH: ')' at line 1013 vs '(' opened at line 1013
+MISMATCH: ']' at line 1013 vs '[' opened at line 1013
+MISMATCH: ')' at line 1014 vs '(' opened at line 1014
+MISMATCH: ')' at line 1015 vs '(' opened at line 1015
+MISMATCH: '}' at line 1017 vs '{' opened at line 1015
+EXTRA CLOSER ')' at line 1017
+EXTRA CLOSER '}' at line 1018
+EXTRA CLOSER ')' at line 1018
+MISMATCH: ')' at line 1020 vs '(' opened at line 1020
+EXTRA CLOSER ')' at line 1020
+MISMATCH: ')' at line 1021 vs '(' opened at line 1021
+MISMATCH: ')' at line 1022 vs '(' opened at line 1022
+MISMATCH: ')' at line 1023 vs '(' opened at line 1023
+MISMATCH: '}' at line 1023 vs '{' opened at line 1023
+MISMATCH: ')' at line 1024 vs '(' opened at line 1024
+MISMATCH: ')' at line 1024 vs '(' opened at line 1024
+MISMATCH: ')' at line 1025 vs '(' opened at line 1025
+MISMATCH: ')' at line 1025 vs '(' opened at line 1025
+MISMATCH: ')' at line 1026 vs '(' opened at line 1026
+MISMATCH: ')' at line 1027 vs '(' opened at line 1027
+MISMATCH: ')' at line 1029 vs '(' opened at line 1029
+MISMATCH: ')' at line 1030 vs '(' opened at line 1030
+EXTRA CLOSER '}' at line 1031
+EXTRA CLOSER ')' at line 1031
+EXTRA CLOSER '}' at line 1032
+MISMATCH: ')' at line 1034 vs '(' opened at line 1034
+EXTRA CLOSER ')' at line 1034
+MISMATCH: ')' at line 1035 vs '(' opened at line 1035
+MISMATCH: ')' at line 1036 vs '(' opened at line 1036
+MISMATCH: ')' at line 1037 vs '(' opened at line 1037
+EXTRA CLOSER ')' at line 1037
+MISMATCH: ')' at line 1038 vs '(' opened at line 1038
+EXTRA CLOSER ')' at line 1038
+MISMATCH: ')' at line 1039 vs '(' opened at line 1039
+EXTRA CLOSER ')' at line 1039
+MISMATCH: ')' at line 1040 vs '(' opened at line 1040
+MISMATCH: ')' at line 1041 vs '(' opened at line 1041
+EXTRA CLOSER '}' at line 1042
+EXTRA CLOSER ')' at line 1042
+EXTRA CLOSER '}' at line 1043
+EXTRA CLOSER '}' at line 1044
+MISMATCH: ')' at line 1046 vs '(' opened at line 1046
+MISMATCH: ')' at line 1047 vs '(' opened at line 1047
+MISMATCH: ']' at line 1048 vs '[' opened at line 1048
+EXTRA CLOSER ']' at line 1048
+MISMATCH: ')' at line 1050 vs '(' opened at line 1050
+MISMATCH: ']' at line 1051 vs '[' opened at line 1051
+EXTRA CLOSER ')' at line 1051
+EXTRA CLOSER '}' at line 1052
+EXTRA CLOSER ')' at line 1052
+MISMATCH: ')' at line 1054 vs '(' opened at line 1054
+MISMATCH: ')' at line 1055 vs '(' opened at line 1055
+MISMATCH: ')' at line 1055 vs '(' opened at line 1055
+EXTRA CLOSER '}' at line 1055
+EXTRA CLOSER ')' at line 1055
+MISMATCH: ')' at line 1055 vs '(' opened at line 1055
+EXTRA CLOSER '}' at line 1056
+EXTRA CLOSER ')' at line 1056
+MISMATCH: ')' at line 1056 vs '(' opened at line 1056
+MISMATCH: ']' at line 1058 vs '[' opened at line 1058
+MISMATCH: '}' at line 1058 vs '{' opened at line 1058
+EXTRA CLOSER ')' at line 1058
+MISMATCH: ')' at line 1059 vs '(' opened at line 1059
+MISMATCH: ')' at line 1060 vs '(' opened at line 1060
+MISMATCH: ')' at line 1063 vs '(' opened at line 1063
+MISMATCH: ')' at line 1064 vs '(' opened at line 1064
+MISMATCH: ')' at line 1065 vs '(' opened at line 1065
+MISMATCH: ')' at line 1066 vs '(' opened at line 1066
+MISMATCH: ')' at line 1068 vs '(' opened at line 1068
+EXTRA CLOSER '}' at line 1069
+EXTRA CLOSER '}' at line 1070
+MISMATCH: ')' at line 1073 vs '(' opened at line 1073
+MISMATCH: ')' at line 1074 vs '(' opened at line 1074
+MISMATCH: ')' at line 1074 vs '(' opened at line 1074
+EXTRA CLOSER '}' at line 1074
+EXTRA CLOSER ')' at line 1074
+EXTRA CLOSER '}' at line 1075
+MISMATCH: ')' at line 1076 vs '(' opened at line 1076
+EXTRA CLOSER '}' at line 1077
+EXTRA CLOSER '}' at line 1080
+EXTRA CLOSER ')' at line 1080
+MISMATCH: ')' at line 1080 vs '(' opened at line 1080
+MISMATCH: ')' at line 1082 vs '(' opened at line 1082
+MISMATCH: ')' at line 1084 vs '(' opened at line 1084
+EXTRA CLOSER '}' at line 1089
+MISMATCH: ')' at line 1091 vs '(' opened at line 1091
+MISMATCH: ')' at line 1094 vs '(' opened at line 1094
+MISMATCH: ')' at line 1096 vs '(' opened at line 1096
+MISMATCH: ')' at line 1096 vs '(' opened at line 1096
+MISMATCH: ')' at line 1097 vs '(' opened at line 1097
+MISMATCH: ')' at line 1100 vs '(' opened at line 1100
+MISMATCH: ')' at line 1101 vs '(' opened at line 1101
+MISMATCH: ')' at line 1102 vs '(' opened at line 1102
+EXTRA CLOSER '}' at line 1105
+EXTRA CLOSER ')' at line 1105
+MISMATCH: ')' at line 1105 vs '(' opened at line 1105
+EXTRA CLOSER '}' at line 1106
+MISMATCH: ']' at line 1108 vs '[' opened at line 1108
+MISMATCH: ')' at line 1108 vs '(' opened at line 1108
+MISMATCH: ')' at line 1110 vs '(' opened at line 1110
+MISMATCH: ')' at line 1111 vs '(' opened at line 1111
+MISMATCH: ']' at line 1111 vs '[' opened at line 1111
+MISMATCH: ')' at line 1113 vs '(' opened at line 1113
+MISMATCH: ')' at line 1113 vs '(' opened at line 1113
+MISMATCH: ')' at line 1114 vs '(' opened at line 1114
+EXTRA CLOSER ')' at line 1114
+EXTRA CLOSER '}' at line 1115
+EXTRA CLOSER ')' at line 1115
+MISMATCH: ')' at line 1117 vs '(' opened at line 1117
+MISMATCH: ')' at line 1118 vs '(' opened at line 1118
+EXTRA CLOSER '}' at line 1118
+MISMATCH: ')' at line 1118 vs '(' opened at line 1118
+MISMATCH: '}' at line 1118 vs '{' opened at line 1118
+EXTRA CLOSER '}' at line 1119
+MISMATCH: ')' at line 1122 vs '(' opened at line 1122
+MISMATCH: ')' at line 1123 vs '(' opened at line 1123
+MISMATCH: ')' at line 1124 vs '(' opened at line 1124
+EXTRA CLOSER '}' at line 1126
+MISMATCH: ')' at line 1128 vs '(' opened at line 1128
+MISMATCH: ')' at line 1131 vs '(' opened at line 1131
+MISMATCH: ')' at line 1131 vs '(' opened at line 1131
+MISMATCH: ')' at line 1133 vs '(' opened at line 1133
+MISMATCH: ')' at line 1134 vs '(' opened at line 1134
+EXTRA CLOSER '}' at line 1135
+MISMATCH: ')' at line 1137 vs '(' opened at line 1137
+EXTRA CLOSER '}' at line 1142
+EXTRA CLOSER ')' at line 1142
+MISMATCH: ')' at line 1142 vs '(' opened at line 1142
+MISMATCH: ')' at line 1144 vs '(' opened at line 1144
+MISMATCH: ')' at line 1147 vs '(' opened at line 1147
+MISMATCH: ')' at line 1153 vs '(' opened at line 1153
+EXTRA CLOSER '}' at line 1158
+EXTRA CLOSER '}' at line 1164
+EXTRA CLOSER '}' at line 1173
+EXTRA CLOSER '}' at line 1181
+EXTRA CLOSER ')' at line 1181
+MISMATCH: ')' at line 1181 vs '(' opened at line 1181
+MISMATCH: ')' at line 1184 vs '(' opened at line 1184
+MISMATCH: ')' at line 1194 vs '(' opened at line 1194
+EXTRA CLOSER '}' at line 1200
+MISMATCH: ')' at line 1202 vs '(' opened at line 1202
+MISMATCH: ')' at line 1204 vs '(' opened at line 1204
+MISMATCH: ')' at line 1204 vs '(' opened at line 1204
+MISMATCH: ')' at line 1207 vs '(' opened at line 1207
+EXTRA CLOSER '}' at line 1212
+EXTRA CLOSER ')' at line 1212
+MISMATCH: ')' at line 1212 vs '(' opened at line 1212
+=== UNCLOSED OPENERS (0) ===
+=== LANDMARKS ===
+Views.dashboard =        lines: 123
+Views.zones =            lines: 304
+Views.anomalies =        lines: 371
+Views.report =           lines: 414
+Views.reuse =            lines: 507
+Views.analytics =        lines: 599
+Views.settings =         lines: 709
+global.App               lines: 1079
+global.Views             lines: 
+var breakdown            lines: 705,1204
+=== LAST 10 LINES ===
+1204:     var breakdown = Engine.scoreBreakdown().map(function (r) {
+1205:       return '<div class="score__row">' +
+1206:         '<div class="score__row-head">' +
+1207:           '<span class="score__row-label">' + esc(r.label) + '</span>' +
+1208:           '<span class="score__row-value">' + r.value + '%</span>' +
+1209:         '</div>' +
+1210:         '<div class="score__bar"><div class="score__bar-fill" style="width:' + r.value + '%"></div></div>' +
+1211:       '</div>';
+1212:     }).join('');
+1213: 

@@ -1,0 +1,1212 @@
+﻿1: /* ==========================================================================
+2:    Smart Water Guardian â€” Dashboard Application
+3:    Renders the post-login views from the simulation engine data.
+4:    ========================================================================== */
+5: (function (global) {
+6:   'use strict';
+7: 
+8:   function $(sel, root) { return (root || document).querySelector(sel); }
+9:   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+10:   function esc(str) {
+11:     return String(str === undefined || str === null ? '' : str)
+12:       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+13:       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+14:   }
+15:   function fmt(n) { return Number(n).toLocaleString('en-IN'); }
+16: 
+17:   /* ---------------------------------------------------------------------
+18:      Session (delegates to the shared Store helper)
+19:      --------------------------------------------------------------------- */
+20:   function loadSession() {
+21:     return Store.get();
+22:   }
+23: 
+24:   function clearSession() {
+25:     Store.remove();
+26:   }
+27: 
+28:   function initials(name) {
+29:     if (!name) return 'SW';
+30:     return name.trim().split(/\s+/).slice(0, 2)
+31:       .map(function (w) { return w.charAt(0).toUpperCase(); }).join('') || 'SW';
+32:   }
+33: 
+34:   /* ---------------------------------------------------------------------
+35:      Toast
+36:      --------------------------------------------------------------------- */
+37:   function toast(title, body, kind) {
+38:     var stack = $('.toast-stack');
+39:     if (!stack) {
+40:       stack = document.createElement('div');
+41:       stack.className = 'toast-stack';
+42:       stack.setAttribute('role', 'status');
+43:       stack.setAttribute('aria-live', 'polite');
+44:       document.body.appendChild(stack);
+45:     }
+46: 
+47:     var iconName = kind === 'error' ? 'alertCircle' : kind === 'success' ? 'checkCircle' : 'info';
+48:     var el = document.createElement('div');
+49:     el.className = 'toast toast--' + (kind || 'info');
+50:     el.innerHTML =
+51:       '<span class="toast__icon">' + SVG.icon(iconName) + '</span>' +
+52:       '<div><div class="toast__title"></div><div class="toast__body"></div></div>';
+53:     el.querySelector('.toast__title').textContent = title;
+54:     if (body) el.querySelector('.toast__body').textContent = body;
+55:     stack.appendChild(el);
+56: 
+57:     setTimeout(function () {
+58:       el.classList.add('is-leaving');
+59:       setTimeout(function () {
+60:         if (el.parentNode) el.parentNode.removeChild(el);
+61:       }, 260);
+62:     }, 3800);
+63:   }
+64: 
+65:   /* ---------------------------------------------------------------------
+66:      Shared partials
+67:      --------------------------------------------------------------------- */
+68:   function statCard(cfg) {
+69:     var trendHtml = '';
+70:     if (cfg.trend) {
+71:       var dir = cfg.trend.dir || 'flat';
+72:       var icon = dir === 'up' ? 'arrowUp' : dir === 'down' ? 'arrowDown' : 'chevronRight';
+73:       trendHtml = '<span class="trend trend--' + dir + '">' + SVG.icon(icon) + esc(cfg.trend.text) + '</span>';
+74:     }
+75: 
+76:     return '' +
+77:       '<article class="stat" style="--stat-accent:' + cfg.accent + ';--stat-icon-bg:' + cfg.iconBg + '">' +
+78:         '<div class="stat__head">' +
+79:           '<span class="stat__label">' + esc(cfg.label) + '</span>' +
+80:           '<span class="stat__icon">' + SVG.icon(cfg.icon) + '</span>' +
+81:         '</div>' +
+82:         '<div class="stat__value">' + esc(cfg.value) +
+83:           (cfg.unit ? '<span class="stat__unit">' + esc(cfg.unit) + '</span>' : '') +
+84:         '</div>' +
+85:         '<div class="stat__foot">' + trendHtml + '<span>' + esc(cfg.foot) + '</span></div>' +
+86:       '</article>';
+87:   }
+88: 
+89:   function deviationCell(zone) {
+90:     var dev = zone.deviation;
+91:     var pct = Math.min(Math.abs(dev), 100);
+92:     var cls = zone.status === 'critical' ? ' deviation__fill--danger'
+93:             : zone.status === 'warning'  ? ' deviation__fill--warning' : '';
+94:     var sign = dev > 0 ? '+' : '';
+95: 
+96:     return '' +
+97:       '<div class="deviation">' +
+98:         '<div class="deviation__track">' +
+99:           '<div class="deviation__fill' + cls + '" style="width:' + pct + '%"></div>' +
+100:           '<span class="deviation__mark" aria-hidden="true"></span>' +
+101:         '</div>' +
+102:         '<span class="deviation__value">' + sign + dev + '%</span>' +
+103:       '</div>';
+104:   }
+105: 
+106:   function statusBadge(status) {
+107:     if (status === 'critical') {
+108:       return '<span class="badge badge--danger"><span class="badge__dot"></span>Critical</span>';
+109:     }
+110:     if (status === 'warning') {
+111:       return '<span class="badge badge--warning"><span class="badge__dot"></span>Warning</span>';
+112:     }
+113:     return '<span class="badge badge--success"><span class="badge__dot"></span>Normal</span>';
+114:   }
+115: 
+116: 
+117:   /* ---------------------------------------------------------------------
+118:      Views
+119:      --------------------------------------------------------------------- */
+120:   var Views = {};
+121: 
+122:   /* ---------------- Dashboard ---------------- */
+123:   Views.dashboard = function () {
+124:     var s = Engine.summary();
+125:     var anomalies = Engine.anomalies();
+126:     var series = Engine.weeklySeries();
+127:     var reuse = Engine.reuse();
+128: 
+129:     var stats = [
+130:       statCard({
+131:         label: 'Campus conservation score', icon: 'gauge',
+132:         value: s.conservationScore, unit: '/100',
+133:         accent: 'var(--navy-700)', iconBg: 'var(--navy-50)',
+134:         trend: { dir: 'up', text: '+4 pts' }, foot: 'vs. last cycle'
+135:       }),
+136:       statCard({
+137:         label: 'Water saved this month', icon: 'dropletCheck',
+138:         value: fmt(s.waterSavedMonthly), unit: 'L',
+139:         accent: 'var(--success-500)', iconBg: 'var(--success-50)',
+140:         trend: { dir: 'up', text: '+12%' }, foot: 'reused + prevented'
+141:       }),
+142:       statCard({
+143:         label: 'Total daily consumption', icon: 'activity',
+144:         value: fmt(s.currentTotal), unit: 'L/day',
+145:         accent: 'var(--aqua-600)', iconBg: 'var(--aqua-100)',
+146:         trend: { dir: 'up', text: '+' + s.deviationPct + '%' },
+147:         foot: 'baseline ' + fmt(s.baselineTotal) + ' L/day'
+148:       }),
+149:       statCard({
+150:         label: 'Active alerts', icon: 'alert',
+151:         value: s.criticalCount + s.warningCount,
+152:         accent: 'var(--danger-500)', iconBg: 'var(--danger-50)',
+153:         trend: { dir: 'flat', text: s.criticalCount + ' critical' },
+154:         foot: 'across ' + s.zoneCount + ' monitored zones'
+155:       })
+156:     ].join('');
+157: 
+158:     /* Zone rows */
+159:     var rows = s.zones.map(function (z) {
+160:       return '<tr>' +
+161:         '<td><span class="zonename"><span class="zoneicon">' + SVG.icon(z.icon) + '</span>' + esc(z.name) + '</span></td>' +
+162:         '<td><span class="badge badge--neutral">' + esc(z.category) + '</span></td>' +
+163:         '<td class="zonetable__num">' + fmt(z.baseline) + '</td>' +
+164:         '<td class="zonetable__num">' + fmt(z.current) + '</td>' +
+165:         '<td>' + deviationCell(z) + '</td>' +
+166:         '<td class="zonetable__num">' + z.tankLevel + '%</td>' +
+167:         '<td>' + statusBadge(z.status) + '</td>' +
+168:       '</tr>';
+169:     }).join('');
+170: 
+171:     /* Anomaly feed */
+172:     var feed = anomalies.slice(0, 4).map(function (a) {
+173:       var meta = Engine.ANOMALY_TYPES[a.type] || Engine.ANOMALY_TYPES.anomaly;
+174:       var tone = a.severity === 'critical' ? 'danger' : 'warning';
+175:       return '<li class="feeditem">' +
+176:         '<span class="feeditem__icon feeditem__icon--' + tone + '">' + SVG.icon(meta.icon) + '</span>' +
+177:         '<div class="feeditem__body">' +
+178:           '<div class="feeditem__title">' + esc(a.title) + '</div>' +
+179:           '<div class="feeditem__meta">' + esc(a.detail) + '</div>' +
+180:         '</div>' +
+181:         '<div class="feeditem__side">' +
+182:           '<span class="badge badge--' + tone + '">' + esc(meta.label) + '</span>' +
+183:           '<span class="feeditem__meta">' + esc(a.time) + '</span>' +
+184:         '</div>' +
+185:       '</li>';
+186:     }).join('');
+187: 
+188:     /* Weekly chart */
+189:     var max = Math.max.apply(null, series.map(function (d) { return d.value; }));
+190:     var chart = series.map(function (d) {
+191:       var h = Math.round((d.value / max) * 100);
+192:       var over = d.value > d.baseline;
+193:       return '<div class="chart__col">' +
+194:         '<div class="chart__bar' + (over ? '' : ' chart__bar--alt') + '" style="height:' + h + '%" title="' + fmt(d.value) + ' L/day"></div>' +
+195:         '<span class="chart__bar-label">' + esc(d.label) + '</span>' +
+196:       '</div>';
+197:     }).join('');
+198: 
+199:     /* Conservation score ring */
+200:     var pct = s.conservationScore;
+201:     var circ = 2 * Math.PI * 52;
+202: 
+203:     return '' +
+204:     '<div class="pagehead">' +
+205:       '<div>' +
+206:         '<h2 class="pagehead__title">Campus Water Overview</h2>' +
+207:         '<p class="pagehead__sub">Monitoring ' + s.zoneCount + ' zones across ' + s.sensorCount + ' simulated sensors &middot; live simulation</p>' +
+208:       '</div>' +
+209:       '<div class="pagehead__actions">' +
+210:         '<button class="btn btn--secondary btn--sm" type="button" data-refresh>' + SVG.icon('refresh') + 'Refresh</button>' +
+211:         '<button class="btn btn--aqua btn--sm" type="button" data-go="report">' + SVG.icon('plus') + 'Report issue</button>' +
+212:       '</div>' +
+213:     '</div>' +
+214: 
+215:     '<div class="statgrid">' + stats + '</div>' +
+216: 
+217:     '<div class="panelgrid panelgrid--wide">' +
+218:       '<section class="card">' +
+219:         '<div class="card__header">' +
+220:           '<div><h3 class="card__title">Zone monitoring</h3><p class="card__subtitle">Expected vs. actual daily consumption per zone</p></div>' +
+221:           '<button class="btn btn--ghost btn--sm" type="button" data-go="zones">View all' + SVG.icon('chevronRight') + '</button>' +
+222:         '</div>' +
+223:         '<div class="card__body" style="padding:0">' +
+224:           '<div class="table-wrap">' +
+225:             '<table class="zonetable">' +
+226:               '<thead><tr>' +
+227:                 '<th scope="col">Zone</th><th scope="col">Type</th>' +
+228:                 '<th scope="col">Baseline (L/day)</th><th scope="col">Current (L/day)</th>' +
+229:                 '<th scope="col">Deviation</th><th scope="col">Tank</th><th scope="col">Status</th>' +
+230:               '</tr></thead>' +
+231:               '<tbody>' + rows + '</tbody>' +
+232:             '</table>' +
+233:           '</div>' +
+234:         '</div>' +
+235:       '</section>' +
+236: 
+237:       '<section class="card">' +
+238:         '<div class="card__header">' +
+239:           '<div><h3 class="card__title">Conservation score</h3><p class="card__subtitle">Composite campus efficiency</p></div>' +
+240:         '</div>' +
+241:         '<div class="card__body">' +
+242:           '<div class="score">' +
+243:             '<div class="score__ring">' +
+244:               '<svg viewBox="0 0 120 120" aria-hidden="true">' +
+245:                 '<defs>' +
+246:                   '<linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="100%">' +
+247:                     '<stop offset="0%" stop-color="#17B3C4"/><stop offset="100%" stop-color="#002060"/>' +
+248:                   '</linearGradient>' +
+249:                 '</defs>' +
+250:                 '<circle class="score__track" cx="60" cy="60" r="52"></circle>' +
+251:                 '<circle class="score__progress" cx="60" cy="60" r="52" stroke-dasharray="' + circ.toFixed(1) + '" stroke-dashoffset="' + offset.toFixed(1) + '"></circle>' +
+252:               '</svg>' +
+253:               '<div class="score__center">' +
+254:                 '<span class="score__value">' + pct + '</span>' +
+255:                 '<span class="score__max">out of 100</span>' +
+256:               '</div>' +
+257:             '</div>' +
+258:             '<div class="score__breakdown">' + breakdown + '</div>' +
+259:           '</div>' +
+260:         '</div>' +
+261:       '</section>' +
+262:     '</div>' +
+263: 
+264:     '<div class="panelgrid panelgrid--wide">' +
+265:       '<section class="card">' +
+266:         '<div class="card__header">' +
+267:           '<div><h3 class="card__title">Weekly consumption</h3><p class="card__subtitle">Campus-wide litres per day</p></div>' +
+268:         '</div>' +
+269:         '<div class="card__body">' +
+270:           '<div class="chart">' + chart + '</div>' +
+271:           '<div class="chart__legend">' +
+272:             '<span class="chart__legend-item"><span class="chart__legend-swatch" style="background:var(--aqua-500)"></span>Above baseline</span>' +
+273:             '<span class="chart__legend-item"><span class="chart__legend-swatch" style="background:var(--navy-600)"></span>Within baseline</span>' +
+274:           '</div>' +
+275:         '</div>' +
+276:       '</section>' +
+277: 
+278:       '<section class="card">' +
+279:         '<div class="card__header">' +
+280:           '<div><h3 class="card__title">Reuse &amp; savings</h3><p class="card__subtitle">RO reject recovery flow</p></div>' +
+281:         '</div>' +
+282:         '<div class="card__body">' +
+283:           '<div class="reuse">' +
+284:             '<div class="reuse__flow">' +
+285:               '<div class="reuse__stage reuse__stage--source">' +
+286:                 '<div class="reuse__stage-label">Reject</div>' +
+287:                 '<div class="reuse__stage-value">' + reuse.rejectWater + '</div>' +
+288:                 '<div class="reuse__stage-sub">L/day</div>' +
+289:               '</div>' +
+290:               '<div class="reuse__stage reuse__stage--reuse">' +
+291:                 '<div class="reuse__stage-label">Reused</div>' +
+292:                 '<div class="reuse__stage-value">' + reuse.reused + '</div>' +
+293:                 '<div class="reuse__stage-sub">L/day &rarr; irrigation</div>' +
+294:               '</div>' +
+295:               '<div class="reuse__stage reuse__stage--saved">' +
+296:                 '<div class="reuse__stage-label">Fresh saved</div>' +
+297:                 '<div class="reuse__stage-value">' + reuse.freshWaterSaved + '</div>' +
+298:                 '<div class="reuse__stage-sub">L/day (' + reuse.savedPct + '%)</div>' +
+299:               '</div>' +
+300:             '</div>' +
+301:             '<p class="feeditem__meta">' +
+302: 
+303:   /* ---------------- Zones ---------------- */
+304:   Views.zones = function () {
+305:     var s = Engine.summary();
+306:     var rows = s.zones.map(function (z) {
+307:       return '<tr>' +
+308:         '<td><span class="zonename"><span class="zoneicon">' + SVG.icon(z.icon) + '</span>' + esc(z.name) + '</span></td>' +
+309:         '<td><span class="badge badge--neutral">' + esc(z.category) + '</span></td>' +
+310:         '<td class="zonetable__num">' + fmt(z.baseline) + '</td>' +
+311:         '<td class="zonetable__num">' + fmt(z.current) + '</td>' +
+312:         '<td>' + deviationCell(z) + '</td>' +
+313:         '<td class="zonetable__num">' + z.tankLevel + '%</td>' +
+314:         '<td class="zonetable__num">' + z.sensors + '</td>' +
+315:         '<td>' + statusBadge(z.status) + '</td>' +
+316:       '</tr>';
+317:     }).join('');
+318: 
+319:     var cards = s.zones.map(function (z) {
+320:       var tone = z.status === 'critical' ? 'var(--danger-500)'
+321:                : z.status === 'warning'  ? 'var(--warning-500)'
+322:                : 'var(--success-500)';
+323:       return '<article class="card card--padded">' +
+324:         '<div class="stat__head">' +
+325:           '<span class="zonename"><span class="zoneicon">' + SVG.icon(z.icon) + '</span>' + esc(z.name) + '</span>' +
+326:           statusBadge(z.status) +
+327:         '</div>' +
+328:         '<div class="stat__value" style="font-size:var(--text-2xl)">' + fmt(z.current) +
+329:           '<span class="stat__unit">L/day</span></div>' +
+330:         '<div class="stat__foot">' +
+331:           '<span>Baseline ' + fmt(z.baseline) + ' L/day</span>' +
+332:           '<span class="trend trend--' + (z.deviation > 0 ? 'up' : 'flat') + '" style="margin-left:auto">' +
+333:             (z.deviation > 0 ? '+' : '') + z.deviation + '%</span>' +
+334:         '</div>' +
+335: 
+336:     return '' +
+337:     '<div class="pagehead">' +
+338:       '<div>' +
+339:         '<h2 class="pagehead__title">Water Zones</h2>' +
+340:         '<p class="pagehead__sub">Every monitored area of the campus, with baseline and deviation tracking</p>' +
+341:       '</div>' +
+342:       '<div class="pagehead__actions">' +
+343:         '<button class="btn btn--secondary btn--sm" type="button" data-export>' + SVG.icon('download') + 'Export</button>' +
+344:       '</div>' +
+345:     '</div>' +
+346: 
+347:     '<div class="statgrid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">' + cards + '</div>' +
+348: 
+349:     '<section class="card">' +
+350:       '<div class="card__header">' +
+351:         '<div><h3 class="card__title">All zones</h3><p class="card__subtitle">Baseline vs. current consumption</p></div>' +
+352:         '<span class="badge badge--navy">' + s.zoneCount + ' zones</span>' +
+353:       '</div>' +
+354:       '<div class="card__body" style="padding:0">' +
+355:         '<div class="table-wrap">' +
+356:           '<table class="zonetable">' +
+357:             '<thead><tr>' +
+358:               '<th scope="col">Zone</th><th scope="col">Type</th>' +
+359:               '<th scope="col">Baseline (L/day)</th><th scope="col">Current (L/day)</th>' +
+360:               '<th scope="col">Deviation</th><th scope="col">Tank</th><th scope="col">Sensors</th><th scope="col">Status</th>' +
+361:             '</tr></thead>' +
+362:             '<tbody>' + rows + '</tbody>' +
+363:           '</table>' +
+364:         '</div>' +
+365:       '</div>' +
+366:     '</section>';
+367:   };
+368: 
+369: 
+370:   /* ---------------- Anomalies / Wastage alerts ---------------- */
+371:   Views.anomalies = function () {
+372:     var list = Engine.anomalies();
+373: 
+374:     var items = list.map(function (a) {
+375:       var meta = Engine.ANOMALY_TYPES[a.type] || Engine.ANOMALY_TYPES.anomaly;
+376:       var tone = a.severity === 'critical' ? 'danger' : 'warning';
+377:       return '<li class="feeditem">' +
+378:         '<span class="feeditem__icon feeditem__icon--' + tone + '">' + SVG.icon(meta.icon) + '</span>' +
+379:         '<div class="feeditem__body">' +
+380:           '<div class="feeditem__title">' + esc(a.title) + '</div>' +
+381:           '<div class="feeditem__meta">' + esc(a.detail) + '</div>' +
+382:           '<div class="alert alert--' + tone + '" style="margin-top:var(--space-3)">' +
+383:             SVG.icon('sparkle') +
+384:             '<span><strong>Recommended action:</strong> ' + esc(a.action) + '</span>' +
+385:           '</div>' +
+386:         '</div>' +
+387:         '<div class="feeditem__side">' +
+388:           '<span class="badge badge--' + tone + '">' + esc(meta.label) + '</span>' +
+389:           '<span class="feeditem__meta">' + esc(a.time) + '</span>' +
+390:           '<button class="btn btn--secondary btn--sm" type="button" data-ticket="' + esc(a.id) + '">Create ticket</button>' +
+391:         '</div>' +
+392:       '</li>';
+393:     }).join('');
+394: 
+395:     return '' +
+396:     '<div class="pagehead">' +
+397:       '<div>' +
+398:         '<h2 class="pagehead__title">Wastage Alerts</h2>' +
+399:         '<p class="pagehead__sub">Anomalies detected by comparing simulated readings against configured baselines</p>' +
+400:       '</div>' +
+401:       '<div class="pagehead__actions">' +
+402:         '<button class="btn btn--secondary btn--sm" type="button" data-refresh>' + SVG.icon('refresh') + 'Re-run detection</button>' +
+403:       '</div>' +
+404:     '</div>' +
+405: 
+406:     '<div class="alert alert--info" style="margin-bottom:var(--space-5)">' +
+407:       SVG.icon('info') +
+408:       '<span>Detection thresholds: warning at <strong>' + Engine.THRESHOLDS.warning + '%</strong> above baseline, critical at <strong>' + Engine.THRESHOLDS.critical + '%</strong>, overflow risk at <strong>' + Engine.THRESHOLDS.overflow + '%</strong> tank level.</span>' +
+409:     '</div>' +
+410: 
+411:     '<section class="card">' +
+412: 
+413:   /* ---------------- Report issue ---------------- */
+414:   Views.report = function () {
+415:     var zoneOptions = Engine.zones().map(function (z) {
+416:       return '<option value="' + esc(z.name) + '">' + esc(z.name) + '</option>';
+417:     }).join('');
+418: 
+419:     var issueTypes = ['Leak / pipe burst', 'Running tap or flush', 'Overflow / tank issue',
+420:                       'Irrigation overwatering', 'Unauthorised usage', 'Other'].map(function (t) {
+421:       return '<option value="' + esc(t) + '">' + esc(t) + '</option>';
+422:     }).join('');
+423: 
+424:     return '' +
+425:     '<div class="pagehead">' +
+426:       '<div>' +
+427:         '<h2 class="pagehead__title">Report an Issue</h2>' +
+428:         '<p class="pagehead__sub">Manual reports complement automatic detection â€” each report enters a trackable repair workflow</p>' +
+429:       '</div>' +
+430:     '</div>' +
+431: 
+432:     '<div class="panelgrid panelgrid--wide">' +
+433:       '<section class="card">' +
+434:         '<div class="card__header">' +
+435:           '<div><h3 class="card__title">New report</h3><p class="card__subtitle">Report &rarr; repair &rarr; resolve</p></div>' +
+436:         '</div>' +
+437:         '<div class="card__body">' +
+438:           '<form id="report-form" novalidate>' +
+439:             '<div class="reportgrid">' +
+440:               '<div class="field">' +
+441:                 '<label class="field__label" for="report-zone">Water zone</label>' +
+442:                 '<div class="field__control">' +
+443:                   '<select class="input" id="report-zone">' + zoneOptions + '</select>' +
+444:                 '</div>' +
+445:               '</div>' +
+446:               '<div class="field">' +
+447:                 '<label class="field__label" for="report-type">Issue type</label>' +
+448:                 '<div class="field__control">' +
+449:                   '<select class="input" id="report-type">' + issueTypes + '</select>' +
+450:                 '</div>' +
+451:               '</div>' +
+452:             '</div>' +
+453: 
+454:             '<div class="field">' +
+455:               '<label class="field__label" for="report-location">Exact location</label>' +
+456:               '<div class="field__control">' +
+457:                 '<span class="field__icon" aria-hidden="true">' + SVG.icon('map') + '</span>' +
+458:                 '<input class="input input--with-icon" type="text" id="report-location" placeholder="e.g. Hostel A â€” 2nd floor, Block 3" />' +
+459:               '</div>' +
+460:               '<p class="field__error">' + SVG.icon('alertCircle') + '<span></span></p>' +
+461:             '</div>' +
+462: 
+463:             '<div class="field">' +
+464:               '<label class="field__label" for="report-notes">Description</label>' +
+465:               '<div class="field__control">' +
+466:                 '<textarea class="input" id="report-notes" rows="4" ' +
+467:                   'style="height:auto;padding:var(--space-3) var(--space-4);resize:vertical" ' +
+468:                   'placeholder="Describe what you observed â€” dripping tap, continuous flow, overflow from the tankâ€¦"></textarea>' +
+469:               '</div>' +
+470:             '</div>' +
+471: 
+472:             '<div class="field">' +
+473:               '<span class="field__label">Severity</span>' +
+474:               '<div class="segmented" role="radiogroup" aria-label="Severity">' +
+475:                 '<label class="segmented__option">' +
+476:                   '<input type="radio" name="severity" value="Low" />' +
+477:                   '<span class="segmented__icon" aria-hidden="true">' + SVG.icon('info') + '</span>' +
+478:                   '<span class="segmented__text"><span class="segmented__title">Low</span>' +
+479:                   '<span class="segmented__desc">Can wait for routine maintenance</span></span>' +
+480:                 '</label>' +
+481:                 '<label class="segmented__option">' +
+482:                   '<input type="radio" name="severity" value="Medium" checked />' +
+483:                   '<span class="segmented__icon" aria-hidden="true">' + SVG.icon('alert') + '</span>' +
+484:                   '<span class="segmented__text"><span class="segmented__title">Medium</span>' +
+485:                   '<span class="segmented__desc">Needs attention soon</span></span>' +
+486:                 '</label>' +
+487:               '</div>' +
+488:             '</div>' +
+489: 
+490:             '<button class="btn btn--primary" type="submit">' + SVG.icon('send') + 'Submit report</button>' +
+491:           '</form>' +
+492:         '</div>' +
+493:       '</section>' +
+494: 
+495:       '<section class="card">' +
+496:         '<div class="card__header">' +
+497:           '<div><h3 class="card__title">My reports</h3><p class="card__subtitle">Trackable repair workflow</p></div>' +
+498:           '<span class="badge badge--navy" id="report-count">0</span>' +
+499:         '</div>' +
+500:         '<div class="card__body" id="report-list">' +
+501:           '<div class="empty">' +
+502:             '<span class="empty__icon">' + SVG.icon('clipboard') + '</span>' +
+503:             '<p class="empty__title">No reports yet</p>' +
+504:             '<p class="empty__text">Submitted reports will appear here with their repair status.</p>' +
+505: 
+506:   /* ---------------- Reuse & savings ---------------- */
+507:   Views.reuse = function () {
+508:     var reuse = Engine.reuse();
+509:     var s = Engine.summary();
+510: 
+511:     return '' +
+512:     '<div class="pagehead">' +
+513:       '<div>' +
+514:         '<h2 class="pagehead__title">Reuse &amp; Savings</h2>' +
+515:         '<p class="pagehead__sub">Turning recovered water into measurable fresh-water savings</p>' +
+516:       '</div>' +
+517:     '</div>' +
+518: 
+519:     '<div class="statgrid">' +
+520:       statCard({
+521:         label: 'Fresh water saved / month', icon: 'dropletCheck',
+522:         value: fmt(s.waterSavedMonthly), unit: 'L',
+523:         accent: 'var(--success-500)', iconBg: 'var(--success-50)',
+524:         trend: { dir: 'up', text: '+12%' }, foot: 'campus estimate'
+525:       }) +
+526:       statCard({
+527:         label: 'RO reject recovered', icon: 'recycle',
+528:         value: reuse.rejectWater, unit: 'L/day',
+529:         accent: 'var(--aqua-600)', iconBg: 'var(--aqua-100)',
+530:         foot: 'generated by campus RO units'
+531:       }) +
+532:       statCard({
+533:         label: 'Reused for irrigation', icon: 'tree',
+534:         value: reuse.reused, unit: 'L/day',
+535:         accent: 'var(--success-500)', iconBg: 'var(--success-50)',
+536:         trend: { dir: 'up', text: reuse.savedPct + '%' }, foot: 'of total reject water'
+537:       }) +
+538:       statCard({
+539:         label: 'Fresh water avoided', icon: 'gauge',
+540:         value: reuse.freshWaterSaved, unit: 'L/day',
+541:         accent: 'var(--navy-700)', iconBg: 'var(--navy-50)',
+542:         foot: 'no re-pumping required'
+543:       }) +
+544:     '</div>' +
+545: 
+546:     '<div class="panelgrid panelgrid--wide">' +
+547:       '<section class="card">' +
+548:         '<div class="card__header">' +
+549:           '<div><h3 class="card__title">Reuse flow</h3><p class="card__subtitle">RO reject &rarr; irrigation &rarr; saved fresh water</p></div>' +
+550:         '</div>' +
+551:         '<div class="card__body">' +
+552:           '<div class="reuse">' +
+553:             '<div class="reuse__flow">' +
+554:               '<div class="reuse__stage reuse__stage--source">' +
+555:                 '<div class="reuse__stage-label">Reject water</div>' +
+556:                 '<div class="reuse__stage-value">' + reuse.rejectWater + ' L</div>' +
+557:                 '<div class="reuse__stage-sub">per day</div>' +
+558:               '</div>' +
+559:               '<div class="reuse__stage reuse__stage--reuse">' +
+560:                 '<div class="reuse__stage-label">Routed</div>' +
+561:                 '<div class="reuse__stage-value">' + reuse.reused + ' L</div>' +
+562:                 '<div class="reuse__stage-sub">to gardens &amp; sports</div>' +
+563:               '</div>' +
+564:               '<div class="reuse__stage reuse__stage--saved">' +
+565:                 '<div class="reuse__stage-label">Fresh saved</div>' +
+566:                 '<div class="reuse__stage-value">' + reuse.freshWaterSaved + ' L</div>' +
+567:                 '<div class="reuse__stage-sub">per day</div>' +
+568:               '</div>' +
+569:             '</div>' +
+570:             '<div class="alert alert--success">' + SVG.icon('checkCircle') +
+571:               '<span>Routing RO reject water to irrigation removes <strong>' + reuse.freshWaterSaved +
+572:               ' L/day</strong> of demand from the fresh-water supply â€” the single largest reuse opportunity in the current prototype.</span>' +
+573:             '</div>' +
+574:           '</div>' +
+575:         '</div>' +
+576:       '</section>' +
+577: 
+578:       '<section class="card">' +
+579:         '<div class="card__header">' +
+580:           '<div><h3 class="card__title">Savings model</h3><p class="card__subtitle">How the estimate is derived</p></div>' +
+581:         '</div>' +
+582:         '<div class="card__body">' +
+583:           '<ul class="feed">' +
+584:             '<li class="feeditem">' +
+585:               '<span class="feeditem__icon feeditem__icon--aqua">' + SVG.icon('droplet') + '</span>' +
+586:               '<div class="feeditem__body"><div class="feeditem__title">Daily reuse</div>' +
+587:               '<div class="feeditem__meta">' + reuse.reused + ' L/day recovered &times; 30 days</div></div>' +
+588:               '<div class="feeditem__side"><span class="zonetable__num">' + fmt(reuse.reused * 30) + ' L</span></div>' +
+589:             '</li>' +
+590:             '<li class="feeditem">' +
+591:               '<span class="feeditem__icon feeditem__icon--success">' + SVG.icon('shieldCheck') + '</span>' +
+592:               '<div class="feeditem__body"><div class="feeditem__title">Leak prevention</div>' +
+593:               '<div class="feeditem__meta">Hostel A excess over baseline avoided</div></div>' +
+594:               '<div class="feeditem__side"><span class="zonetable__num">' + fmt(4500 * 30) + ' L</span></div>' +
+595:             '</li>' +
+596:             '<li class="feeditem">' +
+597: 
+598:   /* ---------------- Analytics ---------------- */
+599:   Views.analytics = function () {
+600:     var s = Engine.summary();
+601:     var series = Engine.weeklySeries();
+602:     var max = Math.max.apply(null, series.map(function (d) { return d.value; }));
+603: 
+604:     var chart = series.map(function (d) {
+605:       var h = Math.round((d.value / max) * 100);
+606:       var over = d.value > d.baseline;
+607:       return '<div class="chart__col">' +
+608:         '<div class="chart__bar' + (over ? '' : ' chart__bar--alt') + '" style="height:' + h + '%" title="' + fmt(d.value) + ' L/day"></div>' +
+609:         '<span class="chart__bar-label">' + esc(d.label) + '</span>' +
+610:       '</div>';
+611:     }).join('');
+612: 
+613:     /* Ranked zones by deviation */
+614:     var ranked = s.zones.slice().sort(function (a, b) { return b.deviation - a.deviation; });
+615:     var rankItems = ranked.map(function (z, i) {
+616:       var tone = z.status === 'critical' ? 'danger' : z.status === 'warning' ? 'warning' : 'success';
+617:       return '<li class="feeditem">' +
+618:         '<span class="feeditem__icon feeditem__icon--' + tone + '">' + SVG.icon(z.icon) + '</span>' +
+619:         '<div class="feeditem__body">' +
+620:           '<div class="feeditem__title">' + (i + 1) + '. ' + esc(z.name) + '</div>' +
+621:           '<div class="feeditem__meta">' + esc(z.category) + ' &middot; baseline ' + fmt(z.baseline) + ' L/day</div>' +
+622:         '</div>' +
+623:         '<div class="feeditem__side">' +
+624:           '<span class="badge badge--' + tone + '">' + (z.deviation > 0 ? '+' : '') + z.deviation + '%</span>' +
+625:           '<span class="feeditem__meta">' + fmt(z.current) + ' L/day</span>' +
+626:         '</div>' +
+627:       '</li>';
+628:     }).join('');
+629: 
+630: 
+631:     return '' +
+632:     '<div class="pagehead">' +
+633:       '<div>' +
+634:         '<h2 class="pagehead__title">Analytics</h2>' +
+635:         '<p class="pagehead__sub">Consumption trends, deviation ranking and efficiency breakdown</p>' +
+636:       '</div>' +
+637:       '<div class="pagehead__actions">' +
+638:         '<button class="btn btn--secondary btn--sm" type="button" data-export>' + SVG.icon('download') + 'Export report</button>' +
+639:       '</div>' +
+640:     '</div>' +
+641: 
+642:     '<div class="statgrid">' +
+643:       statCard({
+644:         label: 'Average daily use', icon: 'activity',
+645:         value: fmt(Math.round(s.currentTotal / s.zoneCount)), unit: 'L',
+646:         accent: 'var(--aqua-600)', iconBg: 'var(--aqua-100)',
+647:         foot: 'per zone per day'
+648:       }) +
+649:       statCard({
+650:         label: 'Campus deviation', icon: 'pieChart',
+651:         value: (s.deviationPct > 0 ? '+' : '') + s.deviationPct, unit: '%',
+652:         accent: 'var(--warning-500)', iconBg: 'var(--warning-50)',
+653:         trend: { dir: 'up', text: 'vs baseline' }, foot: 'current vs expected'
+654:       }) +
+655:       statCard({
+656:         label: 'Zones within baseline', icon: 'checkCircle',
+657:         value: s.normalCount, unit: 'of ' + s.zoneCount,
+658:         accent: 'var(--success-500)', iconBg: 'var(--success-50)',
+659:         foot: 'no action required'
+660:       }) +
+661:       statCard({
+662:         label: 'Sensors reporting', icon: 'layers',
+663:         value: s.sensorCount,
+664:         accent: 'var(--navy-700)', iconBg: 'var(--navy-50)',
+665:         foot: 'simulated IoT points'
+666:       }) +
+667:     '</div>' +
+668: 
+669:     '<div class="panelgrid panelgrid--wide">' +
+670:       '<section class="card">' +
+671:         '<div class="card__header">' +
+672:           '<div><h3 class="card__title">Seven-day consumption</h3><p class="card__subtitle">Litres per day, campus-wide</p></div>' +
+673:         '</div>' +
+674:         '<div class="card__body">' +
+675:           '<div class="chart">' + chart + '</div>' +
+676:           '<div class="chart__legend">' +
+677:             '<span class="chart__legend-item"><span class="chart__legend-swatch" style="background:var(--aqua-500)"></span>Above baseline</span>' +
+678:             '<span class="chart__legend-item"><span class="chart__legend-swatch" style="background:var(--navy-600)"></span>Within baseline</span>' +
+679:           '</div>' +
+680:         '</div>' +
+681:       '</section>' +
+682: 
+683:       '<section class="card">' +
+684:         '<div class="card__header">' +
+685:           '<div><h3 class="card__title">Efficiency breakdown</h3><p class="card__subtitle">Inputs to the campus score</p></div>' +
+686:         '</div>' +
+687:         '<div class="card__body">' +
+688:           '<div class="score__breakdown">' + breakdown + '</div>' +
+689:           '<div class="alert alert--info" style="margin-top:var(--space-5)">' + SVG.icon('info') +
+690:             '<span>The score is a composite prototype metric for demonstration only.</span></div>' +
+691:         '</div>' +
+692:       '</section>' +
+693:     '</div>' +
+694: 
+695:     '<section class="card">' +
+696:       '<div class="card__header">' +
+697:         '<div><h3 class="card__title">Deviation ranking</h3><p class="card__subtitle">Zones ordered by how far they sit above baseline</p></div>' +
+698:       '</div>' +
+699:       '<div class="card__body" style="padding:0">' +
+700:         '<ul class="feed">' + rankItems + '</ul>' +
+701:       '</div>' +
+702:     '</section>';
+703:   };
+704: 
+705:     var breakdown = Engine.scoreBreakdown().map(function (r) {
+706:       return '<div class="score__row">' +
+707: 
+708:   /* ---------------- Settings ---------------- */
+709:   Views.settings = function () {
+710:     var session = loadSession() || {};
+711: 
+712:     return '' +
+713:     '<div class="pagehead">' +
+714:       '<div>' +
+715:         '<h2 class="pagehead__title">Settings</h2>' +
+716:         '<p class="pagehead__sub">Account details, detection thresholds and simulation preferences</p>' +
+717:       '</div>' +
+718:     '</div>' +
+719: 
+720:     '<div class="panelgrid panelgrid--wide">' +
+721:       '<section class="card">' +
+722:         '<div class="card__header">' +
+723:           '<div><h3 class="card__title">Profile</h3><p class="card__subtitle">Your platform identity</p></div>' +
+724:         '</div>' +
+725:         '<div class="card__body">' +
+726:           '<div class="field">' +
+727:             '<label class="field__label" for="set-name">Full name</label>' +
+728:             '<div class="field__control">' +
+729:               '<span class="field__icon" aria-hidden="true">' + SVG.icon('user') + '</span>' +
+730:               '<input class="input input--with-icon" type="text" id="set-name" value="' + esc(session.name || '') + '" />' +
+731:             '</div>' +
+732:           '</div>' +
+733:           '<div class="field">' +
+734:             '<label class="field__label" for="set-email">Email address</label>' +
+735:             '<div class="field__control">' +
+736:               '<span class="field__icon" aria-hidden="true">' + SVG.icon('mail') + '</span>' +
+737:               '<input class="input input--with-icon" type="email" id="set-email" value="' + esc(session.email || '') + '" />' +
+738:             '</div>' +
+739:           '</div>' +
+740:           '<div class="field">' +
+741:             '<label class="field__label" for="set-role">Role</label>' +
+742:             '<div class="field__control">' +
+743:               '<select class="input" id="set-role">' +
+744:                 '<option' + (session.role === 'Student / Reporter' ? ' selected' : '') + '>Student / Reporter</option>' +
+745:                 '<option' + (session.role !== 'Student / Reporter' ? ' selected' : '') + '>Facility Administrator</option>' +
+746:               '</select>' +
+747:             '</div>' +
+748:           '</div>' +
+749:           '<button class="btn btn--primary" type="button" data-save-profile>' + SVG.icon('check') + 'Save changes</button>' +
+750:         '</div>' +
+751:       '</section>' +
+752: 
+753:       '<section class="card">' +
+754:         '<div class="card__header">' +
+755:           '<div><h3 class="card__title">Detection thresholds</h3><p class="card__subtitle">Rules used by the anomaly engine</p></div>' +
+756:         '</div>' +
+757:         '<div class="card__body">' +
+758:           '<div class="field">' +
+759:             '<label class="field__label" for="set-warning">Warning threshold' +
+760:               '<span class="field__hint">' + Engine.THRESHOLDS.warning + '%</span></label>' +
+761:             '<div class="field__control">' +
+762:               '<input class="input" type="range" id="set-warning" min="5" max="40" value="' + Engine.THRESHOLDS.warning + '" />' +
+763:             '</div>' +
+764:           '</div>' +
+765:           '<div class="field">' +
+766:             '<label class="field__label" for="set-critical">Critical threshold' +
+767:               '<span class="field__hint">' + Engine.THRESHOLDS.critical + '%</span></label>' +
+768:             '<div class="field__control">' +
+769:               '<input class="input" type="range" id="set-critical" min="20" max="70" value="' + Engine.THRESHOLDS.critical + '" />' +
+770:             '</div>' +
+771:           '</div>' +
+772:           '<div class="field">' +
+773:             '<label class="field__label" for="set-overflow">Overflow level threshold' +
+774:               '<span class="field__hint">' + Engine.THRESHOLDS.overflow + '%</span></label>' +
+775:             '<div class="field__control">' +
+776:               '<input class="input" type="range" id="set-overflow" min="70" max="100" value="' + Engine.THRESHOLDS.overflow + '" />' +
+777:             '</div>' +
+778:           '</div>' +
+779:           '<button class="btn btn--primary" type="button" data-save-thresholds>' + SVG.icon('check') + 'Apply thresholds</button>' +
+780:         '</div>' +
+781:       '</section>' +
+782:     '</div>';
+783:   };
+784: 
+785:         '<div class="score__row-head">' +
+786: 
+787:   /* ---------------------------------------------------------------------
+788:      Router + bootstrap
+789:      --------------------------------------------------------------------- */
+790:   var TITLES = {
+791:     dashboard: 'Dashboard',
+792:     zones: 'Water Zones',
+793:     analytics: 'Analytics',
+794:     anomalies: 'Wastage Alerts',
+795:     report: 'Report Issue',
+796:     reuse: 'Reuse & Savings',
+797:     settings: 'Settings'
+798:   };
+799: 
+800:   var App = {
+801:     current: 'dashboard',
+802:     reports: [],
+803: 
+804:     init: function () {
+805:       var self = this;
+806: 
+807:       /* Guard: no session -> back to the auth screen. */
+808:       var session = loadSession();
+809:       if (!session) {
+810:         window.location.replace('index.html');
+811:         return;
+812:       }
+813: 
+814:       this.renderUser(session);
+815:       this.bindNav();
+816:       this.bindUserMenu();
+817:       this.bindGlobalActions();
+818: 
+819:       var hash = (window.location.hash || '').replace('#', '');
+820:       this.go(TITLES[hash] ? hash : 'dashboard', true);
+821:     },
+822: 
+823:     renderUser: function (session) {
+824:       var name = session.name || 'Campus User';
+825:       var role = session.role || 'Facility Administrator';
+826: 
+827:       var set = function (sel, text) { var el = $(sel); if (el) el.textContent = text; };
+828:       set('#user-name', name);
+829:       set('#user-role', role);
+830:       set('#user-panel-name', name);
+831:       set('#user-panel-email', session.email || 'â€”');
+832:       set('#user-avatar', initials(name));
+833:     },
+834: 
+835:     bindNav: function () {
+836:       var self = this;
+837:       $$('[data-nav]').forEach(function (link) {
+838:         link.addEventListener('click', function (e) {
+839:           e.preventDefault();
+840:           self.go(link.getAttribute('data-nav'));
+841:         });
+842:       });
+843: 
+844:       window.addEventListener('hashchange', function () {
+845:         var hash = (window.location.hash || '').replace('#', '');
+846:         if (TITLES[hash] && hash !== self.current) self.go(hash, true);
+847:       });
+848:     },
+849: 
+850:     go: function (view, skipHash) {
+851:       if (!Views[view]) view = 'dashboard';
+852:       this.current = view;
+853: 
+854:       var root = $('#view-root');
+855: 
+856:     bindViewActions: function (view) {
+857:       var self = this;
+858: 
+859:       $$('[data-go]', $('#view-root')).forEach(function (btn) {
+860:         btn.addEventListener('click', function () { self.go(btn.getAttribute('data-go')); });
+861:       });
+862: 
+863:       $$('[data-refresh]', $('#view-root')).forEach(function (btn) {
+864:         btn.addEventListener('click', function () {
+865:           self.go(self.current, true);
+866:           toast('Simulation refreshed', 'Latest simulated readings loaded.', 'info');
+867:         });
+868:       });
+869: 
+870:       $$('[data-export]', $('#view-root')).forEach(function (btn) {
+871:         btn.addEventListener('click', function () { self.exportCsv(); });
+872:       });
+873: 
+874:       $$('[data-ticket]', $('#view-root')).forEach(function (btn) {
+875:         btn.addEventListener('click', function () {
+876:           toast('Repair ticket created', 'Ticket ' + btn.getAttribute('data-ticket') + ' queued for the maintenance team.', 'success');
+877:         });
+878:       });
+879: 
+880:       if (view === 'report') this.bindReportForm();
+881:       if (view === 'settings') this.bindSettings();
+882:     },
+883: 
+884:     bindReportForm: function () {
+885:       var self = this;
+886:       var form = $('#report-form');
+887:       if (!form) return;
+888: 
+889:       form.addEventListener('submit', function (e) {
+890:         e.preventDefault();
+891: 
+892:         var location = $('#report-location');
+893:         var field = location.closest('.field');
+894:         var errorSpan = field ? field.querySelector('.field__error span') : null;
+895: 
+896:         if (!location.value.trim()) {
+897:           field.classList.add('field--invalid');
+898:           if (errorSpan) errorSpan.textContent = 'Please specify where the issue is located.';
+899:           location.focus();
+900:           return;
+901:         }
+902: 
+903:         field.classList.remove('field--invalid');
+904:         if (errorSpan) errorSpan.textContent = '';
+905: 
+906:         var severity = $('input[name="severity"]:checked', form);
+907:         self.reports.unshift({
+908:           zone: $('#report-zone').value,
+909:           type: $('#report-type').value,
+910:           location: location.value.trim(),
+911:           severity: severity ? severity.value : 'Medium',
+912:           status: 'Reported',
+913:           time: 'Just now'
+914:         });
+915: 
+916:         location.value = '';
+917:         $('#report-notes').value = '';
+918: 
+919:         self.renderReports();
+920:         toast('Report submitted', 'Your issue has been logged and sent to the maintenance team.', 'success');
+921:       });
+922:     },
+923: 
+924:     renderReports: function () {
+925:       var list = $('#report-list');
+926:       var count = $('#report-count');
+927:       if (!list) return;
+928: 
+929:       if (count) count.textContent = this.reports.length;
+930: 
+931: 
+932:     bindUserMenu: function () {
+933:       var trigger = $('#user-trigger');
+934:       var panel = $('#user-panel');
+935:       if (!trigger || !panel) return;
+936: 
+937:       var close = function () {
+938:         panel.classList.remove('is-open');
+939:         trigger.setAttribute('aria-expanded', 'false');
+940:       };
+941: 
+942:       trigger.addEventListener('click', function (e) {
+943:         e.stopPropagation();
+944:         var open = panel.classList.toggle('is-open');
+945:         trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+946:       });
+947: 
+948:       document.addEventListener('click', function (e) {
+949:         if (!panel.contains(e.target) && e.target !== trigger) close();
+950:       });
+951: 
+952:       document.addEventListener('keydown', function (e) {
+953:         if (e.key === 'Escape') close();
+954:       });
+955: 
+956:       var logout = $('[data-logout]', panel);
+957:       if (logout) {
+958:         logout.addEventListener('click', function () {
+959:           clearSession();
+960:           toast('Signed out', 'Returning to the sign-in screen.', 'info');
+961:           setTimeout(function () { window.location.replace('index.html'); }, 600);
+962:         });
+963:       }
+964: 
+965:       var settings = $('[data-settings]', panel);
+966:       if (settings) {
+967:         settings.addEventListener('click', function () { this.go('settings'); }.bind(this));
+968:       }
+969: 
+970:       var profile = $('[data-profile]', panel);
+971:       if (profile) {
+972:         profile.addEventListener('click', function () { this.go('settings'); }.bind(this));
+973:       }
+974:     },
+975: 
+976:     bindGlobalActions: function () {
+977:       var self = this;
+978: 
+979:       var bell = $('[data-notifications]');
+980:       if (bell) {
+981:         bell.addEventListener('click', function () {
+982:           var s = Engine.summary();
+983:           toast('Notifications', s.criticalCount + ' critical and ' + s.warningCount +
+984:                 ' warning alerts need attention.', 'info');
+985:         });
+986:       }
+987: 
+988:       var search = $('#global-search');
+989:       if (search) {
+990:         search.addEventListener('keydown', function (e) {
+991:           if (e.key !== 'Enter') return;
+992:           var q = search.value.trim().toLowerCase();
+993:           if (!q) return;
+994: 
+995:           var match = Engine.zones().filter(function (z) {
+996:             return z.name.toLowerCase().indexOf(q) !== -1 || z.category.toLowerCase().indexOf(q) !== -1;
+997:           })[0];
+998: 
+999:           if (match) {
+1000:             self.go('zones');
+1001:             toast('Found zone', match.name + ' â€” highlighted in Water Zones.', 'success');
+1002:           } else {
+1003:             toast('No match', 'No zone matches "' + search.value.trim() + '".', 'error');
+1004:           }
+1005:         });
+1006:       }
+1007:     },
+1008: 
+1009:     bindSettings: function () {
+1010:       var self = this;
+1011: 
+1012:       $$('.field__hint', $('#view-root')).forEach(function (hint, i) {
+1013:         var input = $('#view-root').querySelectorAll('input[type="range"]')[i];
+1014:         if (!input) return;
+1015:         input.addEventListener('input', function () {
+1016:           hint.textContent = input.value + '%';
+1017:         });
+1018:       });
+1019: 
+1020:       var saveProfile = $('[data-save-profile]', $('#view-root'));
+1021:       if (saveProfile) {
+1022:         saveProfile.addEventListener('click', function () {
+1023:           var session = loadSession() || {};
+1024:           session.name = $('#set-name').value.trim() || session.name;
+1025:           session.email = $('#set-email').value.trim() || session.email;
+1026:           session.role = $('#set-role').value;
+1027:           Store.set(session);
+1028: 
+1029:           self.renderUser(session);
+1030:           toast('Profile updated', 'Your details have been saved.', 'success');
+1031:         });
+1032:       }
+1033: 
+1034:       var saveThresholds = $('[data-save-thresholds]', $('#view-root'));
+1035:       if (saveThresholds) {
+1036:         saveThresholds.addEventListener('click', function () {
+1037:           Engine.THRESHOLDS.warning = parseInt($('#set-warning').value, 10);
+1038:           Engine.THRESHOLDS.critical = parseInt($('#set-critical').value, 10);
+1039:           Engine.THRESHOLDS.overflow = parseInt($('#set-overflow').value, 10);
+1040:           toast('Thresholds applied', 'Detection rules updated â€” alerts re-evaluated.', 'success');
+1041:           self.go(self.current, true);
+1042:         });
+1043:       }
+1044:     },
+1045: 
+1046:     exportCsv: function () {
+1047:       var zones = Engine.zones();
+1048:       var rows = [['Zone', 'Category', 'Baseline (L/day)', 'Current (L/day)', 'Deviation (%)', 'Tank (%)', 'Status']];
+1049: 
+1050:       zones.forEach(function (z) {
+1051:         rows.push([z.name, z.category, z.baseline, z.current, z.deviation, z.tankLevel, z.status]);
+1052:       });
+1053: 
+1054:       var csv = rows.map(function (r) {
+1055:         return r.map(function (c) { return '"' + String(c) + '"'; }).join(',');
+1056:       }).join('\n');
+1057: 
+1058:       var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+1059:       var url = URL.createObjectURL(blob);
+1060:       var a = document.createElement('a');
+1061:       a.href = url;
+1062:       a.download = 'smart-water-guardian-zones.csv';
+1063:       document.body.appendChild(a);
+1064:       a.click();
+1065:       document.body.removeChild(a);
+1066:       URL.revokeObjectURL(url);
+1067: 
+1068:       toast('Export ready', 'Zone data downloaded as CSV.', 'success');
+1069:     }
+1070:   };
+1071: 
+1072:   /* Auto-boot */
+1073:   if (document.readyState === 'loading') {
+1074:     document.addEventListener('DOMContentLoaded', function () { App.init(); });
+1075:   } else {
+1076:     App.init();
+1077:   }
+1078: 
+1079:   global.App = App;
+1080: })(window);
+1081: 
+1082:       if (!this.reports.length) {
+1083:         list.innerHTML = '<div class="empty">' +
+1084:           '<span class="empty__icon">' + SVG.icon('clipboard') + '</span>' +
+1085:           '<p class="empty__title">No reports yet</p>' +
+1086:           '<p class="empty__text">Submitted reports will appear here with their repair status.</p>' +
+1087:         '</div>';
+1088:         return;
+1089:       }
+1090: 
+1091:       list.innerHTML = '<ul class="feed">' + this.reports.map(function (r) {
+1092:         var tone = r.severity === 'High' ? 'danger' : r.severity === 'Medium' ? 'warning' : 'neutral';
+1093:         return '<li class="feeditem">' +
+1094:           '<span class="feeditem__icon feeditem__icon--' + tone + '">' + SVG.icon('clipboard') + '</span>' +
+1095:           '<div class="feeditem__body">' +
+1096:             '<div class="feeditem__title">' + esc(r.type) + ' &mdash; ' + esc(r.zone) + '</div>' +
+1097:             '<div class="feeditem__meta">' + esc(r.location) + '</div>' +
+1098:           '</div>' +
+1099:           '<div class="feeditem__side">' +
+1100:             '<span class="badge badge--' + tone + '">' + esc(r.severity) + '</span>' +
+1101:             '<span class="badge badge--navy">' + esc(r.status) + '</span>' +
+1102:             '<span class="feeditem__meta">' + esc(r.time) + '</span>' +
+1103:           '</div>' +
+1104:         '</li>';
+1105:       }).join('') + '</ul>';
+1106:     },
+1107: 
+1108:       root.innerHTML = Views[view]();
+1109: 
+1110:       var title = $('#page-title');
+1111:       if (title) title.textContent = TITLES[view];
+1112: 
+1113:       $$('[data-nav]').forEach(function (link) {
+1114:         link.classList.toggle('is-active', link.getAttribute('data-nav') === view);
+1115:       });
+1116: 
+1117:       if (!skipHash) {
+1118:         try { history.replaceState(null, '', '#' + view); } catch (e) {}
+1119:       }
+1120: 
+1121:       /* Badge count for the alerts nav item */
+1122:       var count = $('#alert-count');
+1123:       if (count) {
+1124:         var s = Engine.summary();
+1125:         count.textContent = s.criticalCount + s.warningCount;
+1126:       }
+1127: 
+1128:       this.bindViewActions(view);
+1129: 
+1130:       /* Sync segmented controls inside freshly rendered views. */
+1131:       if (window.Segmented) Segmented.sync(root);
+1132: 
+1133:       var main = $('#main-content');
+1134:       if (main) main.scrollTop = 0;
+1135:     },
+1136: 
+1137:           '<span class="score__row-label">' + esc(r.label) + '</span>' +
+1138:           '<span class="score__row-value">' + r.value + '%</span>' +
+1139:         '</div>' +
+1140:         '<div class="score__bar"><div class="score__bar-fill" style="width:' + r.value + '%"></div></div>' +
+1141:       '</div>';
+1142:     }).join('');
+1143: 
+1144:               '<span class="feeditem__icon feeditem__icon--aqua">' + SVG.icon('tree') + '</span>' +
+1145:               '<div class="feeditem__body"><div class="feeditem__title">Irrigation tuning</div>' +
+1146:               '<div class="feeditem__meta">Schedule correction across open areas</div></div>' +
+1147:               '<div class="feeditem__side"><span class="zonetable__num">' + fmt(550 * 30) + ' L</span></div>' +
+1148:             '</li>' +
+1149:           '</ul>' +
+1150:           '<div style="margin-top:var(--space-5);padding-top:var(--space-4);border-top:1px solid var(--border-subtle);' +
+1151:             'display:flex;align-items:center;justify-content:space-between">' +
+1152:             '<span class="feeditem__meta">Total monthly saving estimate</span>' +
+1153:             '<span class="stat__value" style="font-size:var(--text-xl)">' + fmt(s.waterSavedMonthly) + ' L</span>' +
+1154:           '</div>' +
+1155:         '</div>' +
+1156:       '</section>' +
+1157:     '</div>';
+1158:   };
+1159: 
+1160:           '</div>' +
+1161:         '</div>' +
+1162:       '</section>' +
+1163:     '</div>';
+1164:   };
+1165: 
+1166:       '<div class="card__header">' +
+1167:         '<div><h3 class="card__title">' + list.length + ' open alerts</h3><p class="card__subtitle">Ranked by severity</p></div>' +
+1168:       '</div>' +
+1169:       '<div class="card__body" style="padding:0">' +
+1170:         '<ul class="feed">' + items + '</ul>' +
+1171:       '</div>' +
+1172:     '</section>';
+1173:   };
+1174: 
+1175:         '<div class="score__bar" style="margin-top:var(--space-4)">' +
+1176:           '<div class="score__bar-fill" style="width:' + z.tankLevel + '%;background:' + tone + '"></div>' +
+1177:         '</div>' +
+1178:         '<div class="stat__foot"><span>Tank level ' + z.tankLevel + '%</span>' +
+1179:           '<span style="margin-left:auto">' + z.sensors + ' sensors</span></div>' +
+1180:       '</article>';
+1181:     }).join('');
+1182: 
+1183:               'Recovering RO reject water for irrigation avoids re-pumping fresh water. ' +
+1184:               'Monthly campus saving estimate: <strong>' + fmt(s.waterSavedMonthly) + ' L</strong>.' +
+1185:             '</p>' +
+1186:           '</div>' +
+1187:         '</div>' +
+1188:       '</section>' +
+1189:     '</div>' +
+1190: 
+1191:     '<section class="card" style="margin-bottom:var(--space-6)">' +
+1192:       '<div class="card__header">' +
+1193:         '<div><h3 class="card__title">Wastage alerts</h3><p class="card__subtitle">Detected anomalies ranked by priority</p></div>' +
+1194:         '<button class="btn btn--ghost btn--sm" type="button" data-go="anomalies">Open alerts' + SVG.icon('chevronRight') + '</button>' +
+1195:       '</div>' +
+1196:       '<div class="card__body" style="padding:0">' +
+1197:         '<ul class="feed">' + feed + '</ul>' +
+1198:       '</div>' +
+1199:     '</section>';
+1200:   };
+1201: 
+1202:     var offset = circ - (pct / 100) * circ;
+1203: 
+1204:     var breakdown = Engine.scoreBreakdown().map(function (r) {
+1205:       return '<div class="score__row">' +
+1206:         '<div class="score__row-head">' +
+1207:           '<span class="score__row-label">' + esc(r.label) + '</span>' +
+1208:           '<span class="score__row-value">' + r.value + '%</span>' +
+1209:         '</div>' +
+1210:         '<div class="score__bar"><div class="score__bar-fill" style="width:' + r.value + '%"></div></div>' +
+1211:       '</div>';
+1212:     }).join('');

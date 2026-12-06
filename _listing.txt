@@ -1,0 +1,11 @@
+﻿
+Mode   Length Name                     
+----   ------ ----                     
+-a----      0 .clinerules.txt          
+-a----      0 clinerules_copy.txt      
+-a---- 244226 SMART WATER GUARDIAN.pptx
+-a----      0 _listing.txt             
+-a----      0 _rules_dump.txt          
+-a----     32 _writetest.txt           
+
+
