@@ -1,6 +1,9 @@
 # Smart Water Guardian
 
 The project includes a dependency-free Node.js server for the static frontend and its same-origin JSON API. The API stores accounts, reports, and thresholds in `data/store.json`.
+# Live Website
+ click here to visit our website
+ https://comfy-torrone-27bf40.netlify.app/
 
 ## Run locally
 
