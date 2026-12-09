@@ -1,43 +1,26 @@
-# Smart Water Guardian
+# SMART WATER GUARDIAN
 
-The project includes a dependency-free Node.js server for the static frontend and its same-origin JSON API. The API stores accounts, reports, and thresholds in `data/store.json`.
-# Live Website
- click here to visit our website
- https://comfy-torrone-27bf40.netlify.app/
+### Course Details
 
-## Run locally
+**Course:** B.Tech 1st Year — Computer Science & Engineering (Section B4)
 
-Install Node.js 18 or newer, open a terminal in this folder, then run:
+**Lab:** Innovation & Design Thinking Lab (AID151)
 
-```sh
-npm start
-```
+**Session:** 2026–2027
 
-Open `http://127.0.0.1:3000`. The demo account is created automatically on first launch:
+**Institution:** Greater Noida Institute of Technology (GNIOT), Greater Noida
 
-**Email:** `demo@gniot.net.in`  
-**Password:** `Water@1234`
+### LIVE DASHBOARD
 
-Run the API and simulation regression checks with:
+Visit our live Smart Water Guardian website:
 
-```sh
-npm test
-```
+https://comfy-torrone-27bf40.netlify.app/
 
-## Hosting note
+### TEAM MEMBERS (CSE SECTION B4)
 
-A static Netlify site serves the HTML, CSS, and JavaScript, but it does not run `server.js`. The sign-in, account creation, issue reports, profile, and saved thresholds require this Node API to be deployed with the site on the same origin (or behind a same-origin reverse proxy). For a Node host that requires a public bind address, set `HOST=0.0.0.0` and provide its assigned `PORT`.
-
-This prototype uses a local JSON file and in-memory sessions. Use persistent database-backed storage and durable session handling before deploying it for real users. Campus readings are illustrative sample data, not live sensor measurements.
-
-## API routes
-
-- `POST /api/auth/signup`, `POST /api/auth/login`, `POST /api/auth/logout`
-- `GET /api/auth/session`
-- `GET /api/zones`
-- `GET /api/reports`, `POST /api/reports`
-- `PATCH /api/profile`
-- `GET /api/settings`, `PUT /api/settings`
-- `GET /api/health`
-
-Authentication uses an HTTP-only same-site session cookie. Passwords are stored as salted scrypt hashes.
+1. **Sai Narayan Singh** — B4-45 | College ID: 2602372
+2. **Aman Raj Gautam** — B4-15 | College ID: 2601960
+3. **Kiana Soni** — B4-26 | College ID: 2602051
+4. **Saumya Kumari** — B4-48 | College ID: 2600834
+5. **Priyanshu Kumar** — B4-05 | College ID: 2600906
+6. **Divyansh Dwivedi** — B4-21 | College ID: 2601837
